@@ -59,7 +59,7 @@ export const services: Service[] = [
       {
         heading: "Rendering decided per route, not per project",
         body:
-          "A marketing page, a dashboard and a product listing have nothing in common in how they should be rendered. I map every route to a strategy up front — static, incrementally regenerated, or dynamic — and document why. That single decision usually does more for perceived speed than any amount of bundle shaving afterwards.",
+          "A marketing page, a dashboard and a product listing have nothing in common in how they should be rendered. I map every route to a strategy up front — static, incrementally regenerated, or dynamic — and document why. That single decision usually does more for perceived speed than any amount of [bundle shaving and performance optimization](/services/web-performance-optimization) afterwards.",
       },
       {
         heading: "Caching you can reason about",
@@ -69,7 +69,7 @@ export const services: Service[] = [
       {
         heading: "Working with what you already have",
         body:
-          "Plenty of the Next.js work I take on is not greenfield. It is an existing app on the Pages Router, or a half-finished App Router migration, or a codebase where the previous team left mid-refactor. I audit first, deliver a written list of what is costing you performance and maintainability, then migrate incrementally so the site keeps shipping the whole time.",
+          "Plenty of the Next.js work I take on is not greenfield. It is an existing app on the Pages Router, a [WordPress site being replatformed](/services/wordpress-to-nextjs-migration), or a half-finished App Router migration where the previous team left mid-refactor. I audit first, deliver a written list of what is costing you performance and maintainability, then migrate incrementally so the site keeps shipping the whole time.",
       },
     ],
     faq: [
@@ -136,7 +136,7 @@ export const services: Service[] = [
       {
         heading: "Rescuing codebases that grew too fast",
         body:
-          "A lot of my React work starts with an application that shipped fast, grew, and is now expensive to change. I audit it, quantify what is actually hurting — render cascades, duplicated logic, untyped boundaries — and then refactor in slices that ship independently. No three-month rewrite where nothing is released.",
+          "A lot of my React work starts with an application that shipped fast, grew, and is now expensive to change. I audit it, quantify what is actually hurting — [render cascades and wasted re-renders](/services/web-performance-optimization), duplicated logic, untyped boundaries — and then refactor in slices that ship independently, each one landing behind [tests that catch the regression](/services/test-automation). No three-month rewrite where nothing is released.",
       },
     ],
     faq: [
@@ -198,12 +198,12 @@ export const services: Service[] = [
       {
         heading: "WPGraphQL over REST, usually",
         body:
-          "WPGraphQL lets the frontend ask for exactly the fields a page needs, which matters when a single post carries dozens of ACF fields. It also makes ACF and custom post types far less painful to consume. Where a project already leans on the REST API I will work with that instead — the point is fewer round trips, not a particular library.",
+          "WPGraphQL lets the [Next.js frontend](/services/nextjs-development) ask for exactly the fields a page needs, which matters when a single post carries dozens of ACF fields. It also makes ACF and custom post types far less painful to consume. Where a project already leans on the REST API I will work with that instead — the point is fewer round trips, not a particular library.",
       },
       {
         heading: "Keeping the SEO you already earned",
         body:
-          "The riskiest part of going headless is not the build, it is the switchover. Permalinks, redirects, canonical tags, structured data and whatever Yoast was emitting all have to be reproduced on the new frontend. I map them explicitly before launch and verify in Search Console afterwards, so traffic does not dip.",
+          "The riskiest part of going headless is not the build, it is the switchover, which is why I plan it as a full [WordPress to Next.js migration](/services/wordpress-to-nextjs-migration) in its own right. Permalinks, redirects, canonical tags, structured data and whatever Yoast was emitting all have to be reproduced on the new frontend. I map them explicitly before launch and verify in Search Console afterwards, so traffic does not dip.",
       },
     ],
     faq: [
@@ -269,12 +269,12 @@ export const services: Service[] = [
       {
         heading: "Migrate a section at a time",
         body:
-          "A full cutover on launch night means every problem arrives simultaneously. I prefer routing one section at a time to the new frontend — blog first, then landing pages, then the rest — with the old site serving everything else. Problems show up one at a time and in a scope you can reason about.",
+          "A full cutover on launch night means every problem arrives simultaneously. I prefer routing one section at a time to the new [Next.js frontend](/services/nextjs-development) — blog first, then landing pages, then the rest — with the old site serving everything else. Problems show up one at a time and in a scope you can reason about.",
       },
       {
         heading: "Measuring whether it worked",
         body:
-          "The migration is not finished at deploy. For the following weeks I watch impressions, average position and coverage errors in Search Console, and compare against the pre-launch baseline I captured. If something dropped, we find out in days rather than discovering it in a quarterly report.",
+          "The migration is not finished at deploy. For the following weeks I watch impressions, average position, [Core Web Vitals](/services/web-performance-optimization) and coverage errors in Search Console, and compare against the pre-launch baseline I captured. If something dropped, we find out in days rather than discovering it in a quarterly report.",
       },
     ],
     faq: [
@@ -331,12 +331,12 @@ export const services: Service[] = [
       {
         heading: "APIs the frontend can rely on",
         body:
-          "Most friction between frontend and backend teams comes from contracts that change silently. I define response shapes and error formats up front, validate at the boundary, and version anything public. Being full-stack means I have been on the receiving end of the alternative often enough to care.",
+          "Most friction between frontend and backend teams comes from contracts that change silently. I define response shapes and error formats up front, validate at the boundary, and version anything public. Being full-stack — the [React frontend](/services/react-development) as well as the API behind it — means I have been on the receiving end of the alternative often enough to care.",
       },
       {
         heading: "Legacy PHP without the rewrite fantasy",
         body:
-          "A ten-year-old CodeIgniter application that processes real orders is not going to be rewritten in one go, whatever the plan says. The realistic path is strangling it gradually — new features in a modern Laravel service, old routes moved across one at a time, both running side by side until the old one is empty. Less dramatic, far more likely to finish.",
+          "A ten-year-old CodeIgniter application that processes real orders is not going to be rewritten in one go, whatever the plan says. The realistic path is strangling it gradually — new features in a modern Laravel service, old routes moved across one at a time, both running side by side until the old one is empty — with [regression tests](/services/test-automation) proving each moved route still behaves. Less dramatic, far more likely to finish.",
       },
       {
         heading: "Databases designed, not accumulated",
@@ -404,12 +404,12 @@ export const services: Service[] = [
       {
         heading: "The two or three things that matter",
         body:
-          "Performance work has severe diminishing returns. Two or three fixes usually account for most of the available gain, and the remaining forty audit items account for very little. I would rather hand you a short list with measured impact than a long one that keeps you busy without moving the numbers.",
+          "Performance work has severe diminishing returns, whether the site is [WordPress or a Next.js application](/services/nextjs-development). Two or three fixes usually account for most of the available gain, and the remaining forty audit items account for very little. I would rather hand you a short list with measured impact than a long one that keeps you busy without moving the numbers.",
       },
       {
         heading: "Keeping it fast after I leave",
         body:
-          "Sites regress, because someone adds a tag manager container or a hero video and nobody notices until the next audit. I set up budgets and monitoring so a regression shows up in CI or in your dashboard rather than in a ranking drop three months later.",
+          "Sites regress, because someone adds a tag manager container or a hero video and nobody notices until the next audit. I set up budgets and monitoring so a regression shows up in [CI](/services/test-automation) or in your dashboard rather than in a ranking drop three months later.",
       },
     ],
     faq: [
@@ -466,12 +466,12 @@ export const services: Service[] = [
       {
         heading: "The catalogue is where you win or lose",
         body:
-          "Most stores obsess over the product page and neglect the category and search pages, which is where browsing customers actually spend their time. Those pages have to render dozens of images and filters quickly on a phone. Getting image formats, sizes and lazy-loading right there moves conversion more than most redesigns.",
+          "Most stores obsess over the product page and neglect the category and search pages, which is where browsing customers actually spend their time. Those pages have to render dozens of images and filters quickly on a phone. Getting [image formats, sizes and lazy-loading](/services/web-performance-optimization) right there moves conversion more than most redesigns.",
       },
       {
         heading: "Headless when it earns its keep",
         body:
-          "A headless storefront gives you a fast, fully controlled frontend while the commerce backend keeps handling orders, inventory and payments. It is a real gain for stores with traffic and a design that a theme cannot express. It is overkill for a small catalogue running fine on a standard theme, and I will say so.",
+          "A headless storefront gives you a fast, fully controlled [Next.js frontend](/services/nextjs-development) while the commerce backend keeps handling orders, inventory and payments. It is a real gain for stores with traffic and a design that a theme cannot express. It is overkill for a small catalogue running fine on a standard theme, and I will say so.",
       },
       {
         heading: "Structured data that earns rich results",
@@ -533,7 +533,7 @@ export const services: Service[] = [
       {
         heading: "Test what a user does",
         body:
-          "Tests that query by role and visible text survive refactors. Tests that reach into component internals or match generated class names break constantly and teach everyone to distrust the suite. This one distinction accounts for most of the difference between a suite people rely on and one they skip.",
+          "Tests that query by role and visible text survive refactors. Tests that reach into [React component internals](/services/react-development) or match generated class names break constantly and teach everyone to distrust the suite. This one distinction accounts for most of the difference between a suite people rely on and one they skip.",
       },
       {
         heading: "Flake is a bug, not a fact of life",
@@ -543,7 +543,7 @@ export const services: Service[] = [
       {
         heading: "Coverage where it pays",
         body:
-          "Checkout, authentication, payment and anything touching data integrity get thorough coverage. A marketing page that changes weekly does not. Deciding this explicitly, in writing, is what keeps a test suite from becoming a maintenance burden larger than the application.",
+          "[Checkout and payment flows](/services/ecommerce-development), authentication and anything touching data integrity get thorough coverage. A marketing page that changes weekly does not. Deciding this explicitly, in writing, is what keeps a test suite from becoming a maintenance burden larger than the application.",
       },
     ],
     faq: [

@@ -2,6 +2,7 @@ import React, { FC } from "react";
 import Link from "next/link";
 import { SitePage, SiteFooter } from "@/components/site";
 import { Service, getService } from "../servicesData";
+import { RichText } from "./RichText";
 import "./services.css";
 import "./serviceDetail.css";
 
@@ -40,7 +41,9 @@ export const ServiceDetail: FC<Props> = ({ service }) => {
           {service.sections.map((section) => (
             <section key={section.heading} className="service-detail-section">
               <h2>{section.heading}</h2>
-              <p>{section.body}</p>
+              <p>
+                <RichText text={section.body} />
+              </p>
             </section>
           ))}
 
