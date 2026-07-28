@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import AnalyticsG from "@/components/analytics";
+import { JsonLd } from "@/components/jsonLd";
+import { SITE_URL, PERSON, graph, personSchema, websiteSchema } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,13 +17,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0F0F" },
+  ],
+  colorScheme: "light dark",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-      template: "%s | Ruslan Kolibabchuk - Senior Frontend Developer",
-      default: "Ruslan Kolibabchuk - Senior Frontend Developer | Portfolio",
+    template: "%s | Ruslan Kolibabchuk — Senior Frontend Developer",
+    default: "Ruslan Kolibabchuk — Senior Frontend Developer | React & Next.js",
   },
-  description: "Ruslan Kolibabchuk - Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development. Available for freelance projects and consulting.",
+  description:
+    "Ruslan Kolibabchuk — Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development. Available for freelance projects and consulting.",
+  applicationName: "Ruslan Kolibabchuk Portfolio",
   keywords: [
     "Ruslan Kolibabchuk",
     "Senior Frontend Developer",
@@ -31,51 +43,57 @@ export const metadata: Metadata = {
     "TypeScript Developer",
     "Web Developer",
     "Frontend Developer Ukraine",
+    "Hire React Developer",
+    "Freelance Frontend Developer",
     "React Portfolio",
     "WordPress Developer",
     "JavaScript Developer",
   ],
-  authors: [{ name: "Ruslan Kolibabchuk" }],
-  creator: "Ruslan Kolibabchuk",
-  publisher: "Ruslan Kolibabchuk",
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
+  publisher: PERSON.name,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Ruslan K.",
+    statusBarStyle: "black-translucent",
+  },
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com',
+    url: SITE_URL,
     siteName: "Ruslan Kolibabchuk Portfolio",
-    title: "Ruslan Kolibabchuk - Senior Frontend Developer",
-    description: "Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development.",
-    images: [
-      {
-        url: "/user.png",
-        width: 1200,
-        height: 630,
-        alt: "Ruslan Kolibabchuk - Senior Frontend Developer",
-      },
-    ],
+    title: "Ruslan Kolibabchuk — Senior Frontend Developer",
+    description:
+      "Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ruslan Kolibabchuk - Senior Frontend Developer",
-    description: "Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development.",
-    creator: "@r_kodev",
-    images: ["/user.png"],
+    title: "Ruslan Kolibabchuk — Senior Frontend Developer",
+    description:
+      "Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development.",
+    site: PERSON.twitterHandle,
+    creator: PERSON.twitterHandle,
   },
   alternates: {
-    canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com',
+    canonical: "/",
   },
-  category: "Portfolio",
+  category: "technology",
 };
 
 export default function RootLayout({
@@ -85,6 +103,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <JsonLd data={graph([personSchema, websiteSchema])} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

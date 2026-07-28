@@ -1,10 +1,15 @@
 import React from "react";
-import {HomeContent} from "@/app/components/HomeContent";
+import { HomeContent } from "@/app/components/HomeContent";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/jsonLd";
+import { SITE_URL, PERSON, graph, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Home",
-  description: "Welcome to Ruslan Kolibabchuk's portfolio. Senior Frontend Developer with 14+ years of experience in React, Next.js, TypeScript, and full-stack development. View my work, services, and get in touch for your next project.",
+  title: {
+    absolute: "Ruslan Kolibabchuk — Senior Frontend Developer | React & Next.js",
+  },
+  description:
+    "Portfolio of Ruslan Kolibabchuk, Senior Frontend Developer with 12+ years of experience in React, Next.js, TypeScript and full-stack development. Available for freelance projects and consulting.",
   keywords: [
     "Ruslan Kolibabchuk",
     "Frontend Developer Portfolio",
@@ -17,30 +22,44 @@ export const metadata: Metadata = {
     "Freelance Developer",
   ],
   openGraph: {
-    title: "Ruslan Kolibabchuk - Senior Frontend Developer Portfolio",
-    description: "Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development. Available for freelance projects.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com',
+    title: "Ruslan Kolibabchuk — Senior Frontend Developer Portfolio",
+    description:
+      "12+ years turning ideas into fast, maintainable web apps with React, Next.js and TypeScript. Available for freelance projects.",
+    url: SITE_URL,
     type: "website",
-    images: [
-      {
-        url: "/user.png",
-        width: 1200,
-        height: 630,
-        alt: "Ruslan Kolibabchuk - Senior Frontend Developer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ruslan Kolibabchuk - Senior Frontend Developer Portfolio",
-    description: "Senior Frontend Developer with 12+ years of experience. Specializing in React, Next.js, TypeScript, and full-stack development.",
-    images: ["/user.png"],
+    title: "Ruslan Kolibabchuk — Senior Frontend Developer Portfolio",
+    description:
+      "12+ years turning ideas into fast, maintainable web apps with React, Next.js and TypeScript.",
   },
   alternates: {
-    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com'}/`,
+    canonical: "/",
   },
 };
 
+const homeSchema = graph([
+  {
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/#profilepage`,
+    url: SITE_URL,
+    name: `${PERSON.name} — ${PERSON.jobTitle}`,
+    description:
+      "Portfolio of Ruslan Kolibabchuk, Senior Frontend Developer specializing in React, Next.js and TypeScript.",
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntity: { "@id": `${SITE_URL}/#person` },
+    primaryImageOfPage: `${SITE_URL}/opengraph-image`,
+  },
+  breadcrumbSchema([{ name: "Home", path: "/" }]),
+]);
+
 export default function Home() {
-  return <HomeContent />;
+  return (
+    <>
+      <JsonLd data={homeSchema} />
+      <HomeContent />
+    </>
+  );
 }

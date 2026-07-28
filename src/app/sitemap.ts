@@ -1,33 +1,38 @@
 import { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/seo'
+
+const lastModified = {
+  home: new Date('2026-07-29'),
+  about: new Date('2026-07-04'),
+  services: new Date('2026-07-29'),
+  contact: new Date('2026-07-04'),
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com'
-
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified: lastModified.home,
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/services`,
+      lastModified: lastModified.services,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/about`,
+      lastModified: lastModified.about,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: lastModified.contact,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
   ]
 }
-

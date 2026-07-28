@@ -1,10 +1,12 @@
 import React from 'react';
 import { ContactContent } from './components/ContactContent';
 import {Metadata} from "next";
+import { JsonLd } from '@/components/jsonLd';
+import { SITE_URL, PERSON, graph, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
     title: "Contact",
-    description: "Get in touch with Ruslan Kolibabchuk - Senior Frontend Developer. Available for freelance projects, consulting, and new opportunities. Contact via email. Based in Ukraine, available 24/7.",
+    description: "Get in touch with Ruslan Kolibabchuk — Senior Frontend Developer. Available for freelance projects, consulting and new opportunities. Based in Ukraine, working worldwide and remote. I usually reply within a day.",
     keywords: [
         "Contact Ruslan Kolibabchuk",
         "Hire Frontend Developer",
@@ -16,32 +18,54 @@ export const metadata: Metadata = {
         "Frontend Developer Available",
     ],
     openGraph: {
-        title: "Contact Ruslan Kolibabchuk - Senior Frontend Developer",
-        description: "Get in touch for freelance projects, consulting, and new opportunities. Available 24/7. Based in Ukraine.",
-        url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com'}/contact`,
+        title: "Contact Ruslan Kolibabchuk — Senior Frontend Developer",
+        description: "Get in touch for freelance projects, consulting and new opportunities. Based in Ukraine, working worldwide and remote.",
+        url: `${SITE_URL}/contact`,
         type: "website",
-        images: [
-            {
-                url: "/user.png",
-                width: 1200,
-                height: 630,
-                alt: "Contact Ruslan Kolibabchuk",
-            },
-        ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Contact Ruslan Kolibabchuk - Senior Frontend Developer",
-        description: "Get in touch for freelance projects, consulting, and new opportunities. Available 24/7.",
-        images: ["/user.png"],
+        title: "Contact Ruslan Kolibabchuk — Senior Frontend Developer",
+        description: "Get in touch for freelance projects, consulting and new opportunities. I usually reply within a day.",
     },
     alternates: {
-        canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://ruslan-dev.com'}/contact`,
+        canonical: "/contact",
     },
 };
 
+const contactSchema = graph([
+    {
+        "@type": "ContactPage",
+        "@id": `${SITE_URL}/contact#webpage`,
+        url: `${SITE_URL}/contact`,
+        name: `Contact ${PERSON.name} — ${PERSON.jobTitle}`,
+        description:
+            "Contact Ruslan Kolibabchuk for freelance projects, consulting and new opportunities.",
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#person` },
+        primaryImageOfPage: `${SITE_URL}/contact/opengraph-image`,
+        mainEntity: {
+            "@type": "ContactPoint",
+            contactType: "Business enquiries",
+            email: PERSON.email,
+            availableLanguage: ["English", "Ukrainian"],
+            areaServed: "Worldwide",
+        },
+    },
+    breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+    ]),
+]);
+
 const ContactPage = () => {
-    return <ContactContent />;
+    return (
+        <>
+            <JsonLd data={contactSchema} />
+            <ContactContent />
+        </>
+    );
 };
 
 export default ContactPage;

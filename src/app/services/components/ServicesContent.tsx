@@ -2,40 +2,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { SitePage, SiteFooter } from "@/components/site";
+import { services } from "../servicesData";
+import { faq } from "../faqData";
 import "./services.css";
-
-const services = [
-  {
-    title: "Frontend Development",
-    desc: "Modern, scalable and responsive user interfaces built with the latest frontend technologies. Pixel-accurate implementation, accessibility baked in, and performance budgets that keep your pages fast on any device.",
-    tags: ["React", "Next.js", "TypeScript", "TailwindCSS", "accessibility"],
-  },
-  {
-    title: "Backend Development",
-    desc: "Robust and secure backend solutions — RESTful APIs and server-side applications with a strong focus on performance, scalability and clean architecture.",
-    tags: ["Node.js", "REST", "GraphQL", "PHP", "security"],
-  },
-  {
-    title: "Full-Stack Development",
-    desc: "Frontend and backend expertise combined into complete end-to-end solutions. One person owning the whole product means fewer handoffs, faster decisions and a codebase that fits together.",
-    tags: ["architecture", "end-to-end", "deployment"],
-  },
-  {
-    title: "Testing & Quality Assurance",
-    desc: "Automated and manual testing strategies that make software reliable and robust. E2E coverage with Cypress, unit tests where they matter, and CI pipelines that catch regressions before your users do.",
-    tags: ["Cypress", "e2e", "unit tests", "CI"],
-  },
-  {
-    title: "Tools & Workflow",
-    desc: "Streamlined development processes with modern tools and practices — efficient collaboration and continuous delivery in both small and large teams.",
-    tags: ["Git", "Webpack", "CI/CD", "code review"],
-  },
-  {
-    title: "CMS & E-commerce",
-    desc: "Content management systems and e-commerce platforms developed and customized to your exact requirements — seamless user experiences that are easy for your team to manage.",
-    tags: ["WordPress", "headless CMS", "WooCommerce", "SEO"],
-  },
-];
 
 const steps = [
   { num: "step 1", title: "Talk it through", blurb: "A friendly call to understand your goals, users and constraints." },
@@ -46,6 +15,7 @@ const steps = [
 
 export const ServicesContent: React.FC = () => {
   const [open, setOpen] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1);
 
   return (
     <SitePage>
@@ -109,6 +79,33 @@ export const ServicesContent: React.FC = () => {
               <div className="services-step-blurb">{step.blurb}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="services-faq">
+        <h2 className="site-section-title">Frequently asked questions</h2>
+        <div className="services-faq-list">
+          {faq.map((item, i) => {
+            const isOpen = openFaq === i;
+            return (
+              <div key={item.question} className="services-item">
+                <button
+                  onClick={() => setOpenFaq(isOpen ? -1 : i)}
+                  className="services-toggle services-faq-toggle"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${i}`}
+                >
+                  <span className="services-title">{item.question}</span>
+                  <span className={`services-sign ${isOpen ? "services-sign-open" : ""}`}>
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+                <div id={`faq-answer-${i}`} className="services-faq-panel" hidden={!isOpen}>
+                  <p className="services-desc">{item.answer}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
