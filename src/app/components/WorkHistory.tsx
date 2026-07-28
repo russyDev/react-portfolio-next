@@ -16,7 +16,7 @@ export const WorkHistory = () => {
           </h2>
           <div className="text-sm md:text-base text-[#767676] dark:text-gray-300 max-w-2xl mx-auto">
             <p>
-              With over 12 years of experience in web development, I have worked with various companies and technologies, 
+              With 15 years of experience in web development, I have worked with various companies and technologies, 
               continuously expanding my skills and delivering high-quality solutions. My journey spans from WordPress development 
               to modern React applications, always focusing on creating scalable and maintainable code.
             </p>

@@ -16,7 +16,7 @@ import specialProjects from '../assets/servicesBg/special.jpeg';
 
 export const skills = {
   name: 'Kolibabchuk Ruslan',
-  title: 'Senior Frontend Developer',
+  title: 'Senior Full-Stack Developer',
   services: [
     {
       category: 'Frontend Development',
@@ -127,7 +127,7 @@ export const skills = {
   additional: {
     education: "Master's Degree in Information Technology Design",
     languages: ['English (B2)'],
-    experience: '12+ years in web development with a focus on frontend technologies',
+    experience: '15 years in web development across frontend, backend and CMS platforms',
   },
 };
 

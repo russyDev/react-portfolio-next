@@ -8,7 +8,7 @@ export const OwnDescription = () => {
     <>
       <p className="regular-text dark:text-gray-300 mb-4">
         Hello there! My name is <span className="text-orange-400">Ruslan Kolibabchuk</span>, and I
-        am a dedicated and passionate Senior Frontend Developer with over a decade of experience in
+        am a dedicated and passionate Senior Full-Stack Developer with 15 years of experience in
         web development. My journey began in 2011 as a WordPress developer, and over the years, I&apos;ve
         honed my skills to specialize in modern frontend technologies like React, Redux, and React
         Query.

@@ -222,6 +222,52 @@
   transition: background 0.35s;
 }
 
+.site-footer-services {
+  background: var(--deep);
+  color: var(--deepink);
+  padding: 40px var(--pad-x) 0;
+  transition: background 0.35s;
+}
+
+.site-footer-services-title {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--deepmuted);
+  margin-bottom: 16px;
+}
+
+.site-footer-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 24px;
+}
+
+.site-footer-services-grid a {
+  font-family: var(--font-instrument), sans-serif;
+  font-size: 14.5px;
+  color: var(--deepmuted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer-services-grid a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .site-footer-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .site-footer-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .site-footer-note {
   font-family: var(--font-bricolage), sans-serif;
   font-size: 26px;

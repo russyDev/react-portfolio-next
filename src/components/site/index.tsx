@@ -3,6 +3,7 @@ import React, { FC, ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { fontVariables } from "./fonts";
+import { services } from "@/app/services/servicesData";
 import "./site.css";
 
 const navLinks = [
@@ -43,8 +44,11 @@ export const SiteNav: FC = () => {
   const pathname = usePathname();
   const { theme, toggleTheme } = useSiteTheme();
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
   const linkClass = (href: string) =>
-    pathname === href ? "site-nav-link-active" : "site-nav-link";
+    isActive(href) ? "site-nav-link-active" : "site-nav-link";
 
   return (
     <>
@@ -93,8 +97,23 @@ type SiteFooterProps = {
   note: string;
 };
 
+export const SiteFooterServices: FC = () => (
+  <nav className="site-footer-services" aria-label="Services">
+    <div className="site-footer-services-title">Services</div>
+    <div className="site-footer-services-grid">
+      {services.map((service) => (
+        <Link key={service.slug} href={`/services/${service.slug}`}>
+          {service.title}
+        </Link>
+      ))}
+    </div>
+  </nav>
+);
+
 export const SiteFooter: FC<SiteFooterProps> = ({ note }) => (
-  <footer className="site-footer">
+  <>
+    <SiteFooterServices />
+    <footer className="site-footer">
     <div className="site-footer-note">
       {note}{" "}
       <Link href="/contact" className="site-link-accent" style={{ fontSize: "inherit" }}>
@@ -115,7 +134,8 @@ export const SiteFooter: FC<SiteFooterProps> = ({ note }) => (
       ))}
       <span>© 2026 Ruslan K.</span>
     </div>
-  </footer>
+    </footer>
+  </>
 );
 
 export const SiteFooterMinimal: FC = () => (

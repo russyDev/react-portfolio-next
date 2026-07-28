@@ -6,7 +6,7 @@ import { SITE_URL, PERSON, graph, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
     title: "Contact",
-    description: "Get in touch with Ruslan Kolibabchuk — Senior Frontend Developer. Available for freelance projects, consulting and new opportunities. Based in Ukraine, working worldwide and remote. I usually reply within a day.",
+    description: "Get in touch with Ruslan Kolibabchuk — freelance full-stack developer. Available for new projects, consulting and long-term collaboration. Based in Ukraine, working worldwide and remote. I usually reply within a day.",
     keywords: [
         "Contact Ruslan Kolibabchuk",
         "Hire Frontend Developer",
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
         "Frontend Developer Available",
     ],
     openGraph: {
-        title: "Contact Ruslan Kolibabchuk — Senior Frontend Developer",
+        title: "Contact Ruslan Kolibabchuk — Full-Stack Developer",
         description: "Get in touch for freelance projects, consulting and new opportunities. Based in Ukraine, working worldwide and remote.",
         url: `${SITE_URL}/contact`,
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Contact Ruslan Kolibabchuk — Senior Frontend Developer",
+        title: "Contact Ruslan Kolibabchuk — Full-Stack Developer",
         description: "Get in touch for freelance projects, consulting and new opportunities. I usually reply within a day.",
     },
     alternates: {

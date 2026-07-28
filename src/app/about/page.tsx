@@ -6,7 +6,7 @@ import { SITE_URL, PERSON, graph, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
     title: "About",
-    description: "Learn more about Ruslan Kolibabchuk — Senior Frontend Developer with 12+ years of experience. Technical skills, work history and expertise in React, Next.js, TypeScript, WordPress and full-stack development.",
+    description: "Learn more about Ruslan Kolibabchuk — full-stack developer with 15 years of experience. Technical skills, work history and expertise in React, Next.js, TypeScript, Laravel and WordPress.",
     keywords: [
         "Ruslan Kolibabchuk About",
         "Frontend Developer Experience",
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
         "Web Developer Background",
         "Full Stack Developer Experience",
         "Ukraine Developer",
-        "12 years experience developer",
+        "15 years experience developer",
         "WordPress Developer",
         "TypeScript Developer",
     ],
     openGraph: {
-        title: "About Ruslan Kolibabchuk — Senior Frontend Developer",
-        description: "12 years, 5 teams, one obsession: shipping good software. Skills, work history and the tools I reach for every day.",
+        title: "About Ruslan Kolibabchuk — Full-Stack Developer",
+        description: "15 years, 5 teams, one obsession: shipping good software. Skills, work history and the tools I reach for every day.",
         url: `${SITE_URL}/about`,
         type: "profile",
         firstName: PERSON.givenName,
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "About Ruslan Kolibabchuk — Senior Frontend Developer",
-        description: "12 years, 5 teams, one obsession: shipping good software. Skills, work history and expertise.",
+        title: "About Ruslan Kolibabchuk — Full-Stack Developer",
+        description: "15 years, 5 teams, one obsession: shipping good software. Skills, work history and expertise.",
     },
     alternates: {
         canonical: "/about",
@@ -44,7 +44,7 @@ const aboutSchema = graph([
         url: `${SITE_URL}/about`,
         name: `About ${PERSON.name} — ${PERSON.jobTitle}`,
         description:
-            "Senior Frontend Developer with 12+ years of experience building modern, scalable web applications with React, Next.js, TypeScript and TailwindCSS.",
+            "Full-stack developer with 15 years of experience building modern, scalable web applications with React, Next.js, TypeScript, Laravel and WordPress.",
         inLanguage: "en",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: { "@id": `${SITE_URL}/#person` },

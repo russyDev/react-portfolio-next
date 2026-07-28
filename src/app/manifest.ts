@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${PERSON.name} — ${PERSON.jobTitle}`,
     short_name: 'Ruslan K.',
     description:
-      'Portfolio of Ruslan Kolibabchuk, Senior Frontend Developer specializing in React, Next.js and TypeScript.',
+      'Portfolio of Ruslan Kolibabchuk, full-stack developer specializing in React, Next.js, Laravel and headless WordPress.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

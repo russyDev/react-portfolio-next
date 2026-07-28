@@ -22,7 +22,7 @@ export const faq: FaqItem[] = [
   {
     question: "Do you work with existing codebases and legacy projects?",
     answer:
-      "Yes. A large part of my 12+ years has been spent joining running products — auditing the current code, fixing bugs, improving performance and gradually modernizing the architecture without stopping delivery.",
+      "Yes. A large part of my 15 years has been spent joining running products — auditing the current code, fixing bugs, improving performance and gradually modernizing the architecture without stopping delivery.",
   },
   {
     question: "Are you available for long-term or part-time contracts?",

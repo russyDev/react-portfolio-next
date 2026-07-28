@@ -25,8 +25,8 @@ export const ServicesContent: React.FC = () => {
           Everything your project needs, <span className="site-title-accent-italic">under one roof</span>.
         </h1>
         <p className="site-lead services-lead">
-          From the first line of frontend code to a fully tested, deployed product — click a service to see what&apos;s
-          included.
+          Next.js and React builds, headless WordPress, Laravel backends, performance work and test automation —
+          fifteen years of it. Open a service to see what&apos;s included, or read the full page for how I approach it.
         </p>
       </section>
 
@@ -58,8 +58,8 @@ export const ServicesContent: React.FC = () => {
                         </span>
                       ))}
                     </div>
-                    <Link href="/contact" className="site-link-accent">
-                      Discuss this service →
+                    <Link href={`/services/${s.slug}`} className="site-link-accent">
+                      More on {s.title.toLowerCase()} →
                     </Link>
                   </div>
                 </div>

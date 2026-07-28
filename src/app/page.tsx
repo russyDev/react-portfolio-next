@@ -6,10 +6,10 @@ import { SITE_URL, PERSON, graph, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Ruslan Kolibabchuk — Senior Frontend Developer | React & Next.js",
+    absolute: "Ruslan Kolibabchuk — Full-Stack Developer | React, Next.js & Laravel",
   },
   description:
-    "Portfolio of Ruslan Kolibabchuk, Senior Frontend Developer with 12+ years of experience in React, Next.js, TypeScript and full-stack development. Available for freelance projects and consulting.",
+    "Portfolio of Ruslan Kolibabchuk, freelance full-stack developer with 15 years of experience: Next.js and React frontends, headless WordPress, Laravel and Node.js backends. Available for new projects.",
   keywords: [
     "Ruslan Kolibabchuk",
     "Frontend Developer Portfolio",
@@ -22,17 +22,17 @@ export const metadata: Metadata = {
     "Freelance Developer",
   ],
   openGraph: {
-    title: "Ruslan Kolibabchuk — Senior Frontend Developer Portfolio",
+    title: "Ruslan Kolibabchuk — Full-Stack Developer Portfolio",
     description:
-      "12+ years turning ideas into fast, maintainable web apps with React, Next.js and TypeScript. Available for freelance projects.",
+      "15 years turning ideas into fast, maintainable web apps — React, Next.js, Laravel and headless WordPress. Available for new projects.",
     url: SITE_URL,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ruslan Kolibabchuk — Senior Frontend Developer Portfolio",
+    title: "Ruslan Kolibabchuk — Full-Stack Developer Portfolio",
     description:
-      "12+ years turning ideas into fast, maintainable web apps with React, Next.js and TypeScript.",
+      "15 years turning ideas into fast, maintainable web apps — React, Next.js, Laravel and headless WordPress.",
   },
   alternates: {
     canonical: "/",
@@ -46,7 +46,7 @@ const homeSchema = graph([
     url: SITE_URL,
     name: `${PERSON.name} — ${PERSON.jobTitle}`,
     description:
-      "Portfolio of Ruslan Kolibabchuk, Senior Frontend Developer specializing in React, Next.js and TypeScript.",
+      "Portfolio of Ruslan Kolibabchuk, full-stack developer specializing in React, Next.js, Laravel and headless WordPress.",
     inLanguage: "en",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntity: { "@id": `${SITE_URL}/#person` },

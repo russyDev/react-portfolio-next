@@ -1,6 +1,6 @@
 import { renderOgImage, ogSize, ogContentType } from "@/lib/ogImage";
 
-export const alt = "Contact Ruslan Kolibabchuk — Senior Frontend Developer";
+export const alt = "Contact Ruslan Kolibabchuk — Full-Stack Developer";
 export const size = ogSize;
 export const contentType = ogContentType;
 

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/seo'
+import { services } from './services/servicesData'
 
 const lastModified = {
   home: new Date('2026-07-29'),
@@ -22,17 +23,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    ...services.map((service) => ({
+      url: `${SITE_URL}/services/${service.slug}`,
+      lastModified: lastModified.services,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE_URL}/about`,
       lastModified: lastModified.about,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.7,
     },
     {
       url: `${SITE_URL}/contact`,
       lastModified: lastModified.contact,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.6,
     },
   ]
 }

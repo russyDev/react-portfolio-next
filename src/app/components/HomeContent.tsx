@@ -2,19 +2,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SitePage, socialLinks } from "@/components/site";
+import { services } from "@/app/services/servicesData";
 import "./home.css";
 
 const TERM_SCRIPT =
   "$ npx create-next-app your-idea\nInstalling dependencies...\nSetting up TypeScript... ✓\n✓ Ready. Let's build something great.";
-
-const services = [
-  { num: "01", title: "Frontend Development", blurb: "Responsive, accessible interfaces your users will love." },
-  { num: "02", title: "Backend Development", blurb: "Secure APIs and server-side apps that scale with you." },
-  { num: "03", title: "Full-Stack Delivery", blurb: "One person, whole product — fewer handoffs, faster shipping." },
-  { num: "04", title: "Testing & QA", blurb: "Cypress-powered confidence in every release." },
-  { num: "05", title: "CMS & E-commerce", blurb: "WordPress (classic & headless), tailored to your business." },
-  { num: "06", title: "Tools & Workflow", blurb: "Modern tooling and CI/CD for smooth collaboration." },
-];
 
 const jobs = [
   { years: "2022 — now", company: "Svitla Systems", blurb: "Senior Frontend Developer building a React platform." },
@@ -55,7 +47,7 @@ export const HomeContent: React.FC = () => {
         </h1>
         <div className="home-hero-row">
           <p className="home-hero-text">
-            I&apos;m Ruslan — 12+ years turning ideas into fast, maintainable web apps with React, Next.js and
+            I&apos;m Ruslan — 15 years turning ideas into fast, maintainable web apps with React, Next.js and
             TypeScript. Nice to meet you.
           </p>
           <div className="home-hero-actions">
@@ -79,12 +71,12 @@ export const HomeContent: React.FC = () => {
           <div className="home-terminal-caption">From zero to production — I handle the whole stack.</div>
         </div>
         <div className="home-stat">
-          <div className="home-stat-number">12+</div>
+          <div className="home-stat-number">15</div>
           <div className="home-stat-text">years of experience across agencies, product teams and freelance</div>
         </div>
         <div className="home-stat">
-          <div className="home-stat-number">6</div>
-          <div className="home-stat-text">services — from frontend to CMS &amp; e-commerce</div>
+          <div className="home-stat-number">{services.length}</div>
+          <div className="home-stat-text">services — from Next.js builds to Laravel backends</div>
         </div>
         <div className="home-stack">
           <div className="home-stack-title">React · Next.js · TypeScript · GraphQL · Node · WordPress</div>
@@ -100,12 +92,12 @@ export const HomeContent: React.FC = () => {
           </Link>
         </div>
         <div className="home-services-grid">
-          {services.map((s) => (
-            <Link key={s.num} href="/services" className="home-service">
-              <span className="home-service-num">{s.num}</span>
+          {services.map((s, i) => (
+            <Link key={s.slug} href={`/services/${s.slug}`} className="home-service">
+              <span className="home-service-num">{String(i + 1).padStart(2, "0")}</span>
               <div className="home-service-body">
                 <div className="home-service-title">{s.title}</div>
-                <div className="home-service-blurb">{s.blurb}</div>
+                <div className="home-service-blurb">{s.desc}</div>
               </div>
               <span className="home-service-arrow">↗</span>
             </Link>
@@ -114,7 +106,7 @@ export const HomeContent: React.FC = () => {
       </section>
 
       <section className="home-experience">
-        <h2 className="site-section-title">12 years, 5 teams</h2>
+        <h2 className="site-section-title">15 years, 5 teams</h2>
         <div className="home-jobs-grid">
           {jobs.map((j) => (
             <div key={j.company} className="home-job">

@@ -14,7 +14,7 @@ export const Details = () => {
           <span className="text-[#FFB400]">Full-Stack Web Engineer</span>
         </h2>
         <p className="text-base md:text-lg lg:text-xl text-[#767676] dark:text-gray-300 mb-8 md:mb-10 leading-relaxed">
-         I&apos;m a Senior Front-End Developer with <span className="font-bold">over 12 years</span> of experience building modern, scalable web applications.
+         I&apos;m a Senior Full-Stack Developer with <span className="font-bold">15 years</span> of experience building modern, scalable web applications.
 My main focus is on React, Next.js, TypeScript, and TailwindCSS, creating high-performance, maintainable, and accessible user interfaces.
 I have strong expertise in GraphQL, WordPress (Headless), React Query, and SEO optimization, as well as hands-on experience integrating HubSpot, Yoast, and other marketing tools.
 I value clean architecture, reusable components, and continuous improvement - always aiming to deliver code that&apos;s both elegant and efficient.

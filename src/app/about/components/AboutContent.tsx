@@ -100,7 +100,7 @@ export const AboutContent: React.FC = () => {
           Nice to meet you — I&apos;m <span className="site-title-accent">Ruslan</span>.
         </h1>
         <p className="site-lead about-lead">
-          Senior front-end developer with over 12 years of experience building modern, scalable web applications. My
+          Senior full-stack developer with 15 years of experience building modern, scalable web applications. My
           main focus is React, Next.js, TypeScript and TailwindCSS — creating high-performance, maintainable and
           accessible interfaces. I also work with GraphQL, headless WordPress, React Query and SEO, and I&apos;ve
           integrated my fair share of HubSpot and marketing tools. I value clean architecture, reusable components and
@@ -122,7 +122,7 @@ export const AboutContent: React.FC = () => {
             </div>
             <div className="about-info-row">
               <span className="about-info-label">Experience</span>
-              <span className="about-info-value">12+ years</span>
+              <span className="about-info-value">15 years</span>
             </div>
             <div className="about-info-row">
               <span className="about-info-label">Email</span>
