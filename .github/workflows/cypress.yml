@@ -1,0 +1,65 @@
+name: End-to-End Tests
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  cypress-run:
+    name: Cypress
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment_status.deployment.sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Override target URL with deployment URL
+        if: github.event.deployment_status.environment_url != ''
+        run: |
+          URL="${{ github.event.deployment_status.environment_url }}"
+          URL="${URL%/}"
+          echo "CYPRESS_testUrl=$URL" >> "$GITHUB_ENV"
+          echo "CYPRESS_sitemap=$URL/sitemap.xml" >> "$GITHUB_ENV"
+          echo "Тестуємо деплой: $URL"
+
+      - name: Wait for deployment to answer
+        if: env.CYPRESS_sitemap != ''
+        run: |
+          for i in $(seq 1 30); do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' -L "$CYPRESS_sitemap")
+            echo "Спроба $i: HTTP $CODE"
+            if [ "$CODE" = "200" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "$CYPRESS_sitemap не віддає 200 після 150с" >&2
+          exit 1
+
+      - name: Run Cypress Tests
+        uses: cypress-io/github-action@v6
+        with:
+          command: npm run cypress:run
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
+
+      - name: Upload videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-videos
+          path: cypress/videos
+          if-no-files-found: ignore
