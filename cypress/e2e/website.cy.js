@@ -1,6 +1,6 @@
 const pages = Cypress.env('pages') || [];
 
-describe('testing tabs3', () => {
+describe('testing website', () => {
   it('should get pages from the sitemap', () => {
     expect(pages, `pages from ${Cypress.env('sitemap')}`).to.not.be.empty;
   });
