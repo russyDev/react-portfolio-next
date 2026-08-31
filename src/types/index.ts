@@ -5,4 +5,6 @@ export type ServiceType = {
   description: string;
   skills: string[];
   bg: StaticImageData;
+  test?: string;
 };
+
