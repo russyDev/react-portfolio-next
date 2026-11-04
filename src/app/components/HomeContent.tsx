@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SitePage, socialLinks } from "@/components/site";
 import { services } from "@/app/services/servicesData";
 import { posts } from "@/app/blog/postsData";
+import { TestimonialsStrip } from "@/components/testimonials";
 import "./home.css";
 
 const TERM_SCRIPT =
@@ -116,6 +117,8 @@ export const HomeContent: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <TestimonialsStrip />
 
       <section className="home-services">
         <div className="home-section-head">

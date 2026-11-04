@@ -1,0 +1,120 @@
+.tp-header {
+  padding: 80px var(--pad-x) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.tp-lead {
+  max-width: 720px;
+}
+
+.tp-themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+  animation: site-rise 0.6s 0.24s both;
+}
+
+.tp-theme {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-theme-label {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.tp-theme-source {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tp-section {
+  padding: 24px var(--pad-x);
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-bottom: 64px;
+}
+
+.tp-verify {
+  margin: 0 var(--pad-x) 72px;
+  padding: 40px;
+  border-radius: 28px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.tp-verify-text {
+  margin-top: 12px;
+  max-width: 560px;
+  font-family: var(--font-instrument), sans-serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.tp-verify-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tp-btn,
+.tp-btn-outline {
+  font-family: var(--font-instrument), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.tp-btn {
+  background: var(--accent);
+  color: #FAF6F0;
+}
+
+.tp-btn-outline {
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+
+.tp-btn:hover,
+.tp-btn-outline:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 860px) {
+  .tp-header {
+    padding: 56px var(--pad-x) 32px;
+  }
+
+  .tp-themes,
+  .tp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-verify {
+    padding: 28px 22px;
+  }
+}

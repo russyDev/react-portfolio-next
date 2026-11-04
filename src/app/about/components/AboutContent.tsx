@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { SitePage, SiteFooter } from "@/components/site";
+import { TestimonialsStrip } from "@/components/testimonials";
 import "./about.css";
 
 const languages = [
@@ -182,6 +183,8 @@ export const AboutContent: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <TestimonialsStrip />
 
       <SiteFooter note="Like what you see?" />
     </SitePage>

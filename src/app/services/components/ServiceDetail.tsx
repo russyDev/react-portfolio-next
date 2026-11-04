@@ -1,4 +1,4 @@
-import React, { FC } from "react";
+import React, { FC, ReactNode } from "react";
 import Link from "next/link";
 import { SitePage, SiteFooter } from "@/components/site";
 import { Service, getService } from "../servicesData";
@@ -16,9 +16,10 @@ type Props = {
   service: Service;
   crumbs?: Crumb[];
   footerNote?: string;
+  extra?: ReactNode;
 };
 
-export const ServiceDetail: FC<Props> = ({ service, crumbs, footerNote }) => {
+export const ServiceDetail: FC<Props> = ({ service, crumbs, footerNote, extra }) => {
   const trail: Crumb[] = crumbs ?? [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
@@ -94,6 +95,8 @@ export const ServiceDetail: FC<Props> = ({ service, crumbs, footerNote }) => {
           </Link>
         </aside>
       </div>
+
+      {extra}
 
       {related.length > 0 && (
         <section className="service-detail-related">
