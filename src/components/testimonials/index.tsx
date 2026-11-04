@@ -8,6 +8,12 @@ import {
 } from "@/app/testimonials/testimonialsData";
 import "./testimonials.css";
 
+const QuoteIcon: FC<{ className: string }> = ({ className }) => (
+  <svg className={className} viewBox="0 0 32 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M0 24V14.4C0 6.4 4.3 1.6 12 0l1.4 3.3C9 4.6 6.7 7.3 6.4 11H12v13H0Zm19 0V14.4C19 6.4 23.3 1.6 31 0l1 3.3c-4.4 1.3-6.7 4-7 7.7H31v13H19Z" />
+  </svg>
+);
+
 const Author: FC<{ item: Testimonial; light?: boolean }> = ({ item, light }) => (
   <div className={`tm-author ${light ? "tm-author-light" : ""}`}>
     <span className="tm-avatar" aria-hidden="true">
@@ -29,9 +35,7 @@ const Author: FC<{ item: Testimonial; light?: boolean }> = ({ item, light }) => 
 
 export const TestimonialCard: FC<{ item: Testimonial; full?: boolean }> = ({ item, full }) => (
   <figure className="tm-card">
-    <span className="tm-mark" aria-hidden="true">
-      “
-    </span>
+    <QuoteIcon className="tm-mark" />
     <blockquote className="tm-quote">
       {full ? item.quote.map((paragraph) => <p key={paragraph}>{paragraph}</p>) : <p>{item.highlight}</p>}
     </blockquote>
@@ -47,9 +51,7 @@ export const TestimonialCard: FC<{ item: Testimonial; full?: boolean }> = ({ ite
 export const TestimonialFeature: FC<{ item: Testimonial }> = ({ item }) => (
   <figure className="tm-feature">
     <div className="tm-feature-highlight">
-      <span className="tm-feature-mark" aria-hidden="true">
-        “
-      </span>
+      <QuoteIcon className="tm-feature-mark" />
       <p>{item.highlight}</p>
     </div>
     <div className="tm-feature-body">
