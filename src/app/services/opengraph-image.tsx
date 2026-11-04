@@ -7,7 +7,7 @@ export const contentType = ogContentType;
 export default function Image() {
   return renderOgImage({
     eyebrow: "Services",
-    title: "Frontend, backend and full-stack delivery.",
-    subtitle: "React apps, APIs, WordPress, testing & technical consulting.",
+    title: "PHP, WordPress and full-stack development.",
+    subtitle: "Custom PHP, Laravel, WordPress plugins, WooCommerce, React and Next.js.",
   });
 }

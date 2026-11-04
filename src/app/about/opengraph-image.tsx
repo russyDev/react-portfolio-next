@@ -1,6 +1,6 @@
 import { renderOgImage, ogSize, ogContentType } from "@/lib/ogImage";
 
-export const alt = "About Ruslan Kolibabchuk — Full-Stack Developer";
+export const alt = "About Ruslan Kolibabchuk — Senior PHP & WordPress Developer";
 export const size = ogSize;
 export const contentType = ogContentType;
 

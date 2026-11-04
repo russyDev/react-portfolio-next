@@ -29,13 +29,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Ruslan Kolibabchuk",
-    default: "Ruslan Kolibabchuk — Full-Stack Developer | React, Next.js & Laravel",
+    default: "Ruslan Kolibabchuk — Senior PHP & WordPress Developer | Laravel, WooCommerce",
   },
   description:
-    "Freelance full-stack developer with 15 years of experience. Next.js and React frontends, headless WordPress, Laravel and Node.js backends, performance and test automation. Available for new projects.",
+    "Senior PHP and WordPress developer from Ukraine with 15 years of experience: custom WordPress themes and plugins, WooCommerce, Laravel APIs, legacy PHP modernization and React/Next.js frontends. Working with US and EU clients.",
   applicationName: "Ruslan Kolibabchuk Portfolio",
   keywords: [
     "Ruslan Kolibabchuk",
+    "hire PHP developer",
+    "hire PHP developer from Ukraine",
+    "senior PHP developer",
+    "hire WordPress developer",
+    "WordPress plugin developer",
+    "WooCommerce developer",
     "freelance full stack developer",
     "hire React developer",
     "hire Next.js developer",
@@ -75,15 +81,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Ruslan Kolibabchuk Portfolio",
-    title: "Ruslan Kolibabchuk — Full-Stack Developer",
+    title: "Ruslan Kolibabchuk — Senior PHP & WordPress Developer",
     description:
-      "Freelance full-stack developer with 15 years of experience: Next.js and React frontends, headless WordPress, Laravel and Node.js backends.",
+      "15 years of PHP: custom WordPress themes and plugins, WooCommerce, Laravel APIs and React/Next.js frontends. Remote from Ukraine, working with US teams.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ruslan Kolibabchuk — Full-Stack Developer",
+    title: "Ruslan Kolibabchuk — Senior PHP & WordPress Developer",
     description:
-      "Freelance full-stack developer with 15 years of experience: Next.js and React frontends, headless WordPress, Laravel and Node.js backends.",
+      "15 years of PHP: custom WordPress themes and plugins, WooCommerce, Laravel APIs and React/Next.js frontends.",
     site: PERSON.twitterHandle,
     creator: PERSON.twitterHandle,
   },

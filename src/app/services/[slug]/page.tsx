@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/jsonLd";
 import { SITE_URL, graph, breadcrumbSchema } from "@/lib/seo";
 import { services, getService } from "../servicesData";
 import { ServiceDetail } from "../components/ServiceDetail";
+import { stripMarkup } from "../components/RichText";
 
 type Params = { slug: string };
 
@@ -104,7 +105,7 @@ const ServicePage = async ({ params }: Props) => {
         name: item.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: item.answer,
+          text: stripMarkup(item.answer),
         },
       })),
     },

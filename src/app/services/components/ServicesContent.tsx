@@ -22,11 +22,15 @@ export const ServicesContent: React.FC = () => {
       <section className="services-header">
         <div className="site-eyebrow">{"// services"}</div>
         <h1 className="site-page-title">
-          Everything your project needs, <span className="site-title-accent-italic">under one roof</span>.
+          PHP, WordPress and full-stack work, <span className="site-title-accent-italic">under one roof</span>.
         </h1>
         <p className="site-lead services-lead">
-          Next.js and React builds, headless WordPress, Laravel backends, performance work and test automation —
-          fifteen years of it. Open a service to see what&apos;s included, or read the full page for how I approach it.
+          Custom PHP and Laravel backends, WordPress themes and plugins, WooCommerce stores, plus React and Next.js
+          frontends — fifteen years of it, for US and European clients. Open a service to see what&apos;s included, or{" "}
+          <Link href="/hire-php-developer" className="site-link-accent" style={{ fontSize: "inherit" }}>
+            see how hiring me works
+          </Link>
+          .
         </p>
       </section>
 
@@ -40,7 +44,7 @@ export const ServicesContent: React.FC = () => {
                 className="services-toggle"
                 aria-expanded={isOpen}
               >
-                <span className="services-num">0{i + 1}</span>
+                <span className="services-num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="services-title">{s.title}</span>
                 <span className={`services-sign ${isOpen ? "services-sign-open" : ""}`}>
                   {isOpen ? "−" : "+"}

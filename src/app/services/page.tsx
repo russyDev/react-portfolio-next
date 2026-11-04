@@ -7,9 +7,13 @@ import { services } from './servicesData';
 import { faq } from './faqData';
 
 export const metadata: Metadata = {
-    title: "Web Development Services",
-    description: "Full-stack web development services by Ruslan Kolibabchuk: Next.js and React builds, headless WordPress with WPGraphQL, Laravel and PHP backends, Core Web Vitals optimization, e-commerce and Cypress test automation.",
+    title: "PHP, WordPress & Full-Stack Development Services",
+    description: "PHP and WordPress development services by Ruslan Kolibabchuk: custom PHP, Laravel APIs, WordPress themes and plugins, WooCommerce, headless WordPress, Next.js and React, performance optimization and test automation.",
     keywords: [
+        "PHP development services",
+        "WordPress development services",
+        "WordPress plugin development",
+        "WooCommerce development services",
         "web development services",
         "full stack development services",
         "hire freelance full stack developer",
@@ -22,15 +26,15 @@ export const metadata: Metadata = {
         "test automation services",
     ],
     openGraph: {
-        title: "Web Development Services — Ruslan Kolibabchuk",
-        description: "Frontend, backend and full-stack delivery: React apps, APIs, WordPress, testing & technical consulting.",
+        title: "PHP, WordPress & Full-Stack Development Services — Ruslan Kolibabchuk",
+        description: "Custom PHP, Laravel, WordPress themes and plugins, WooCommerce, plus React and Next.js frontends.",
         url: `${SITE_URL}/services`,
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Web Development Services — Ruslan Kolibabchuk",
-        description: "Frontend, backend and full-stack delivery: React apps, APIs, WordPress, testing & technical consulting.",
+        title: "PHP, WordPress & Full-Stack Development Services — Ruslan Kolibabchuk",
+        description: "Custom PHP, Laravel, WordPress themes and plugins, WooCommerce, plus React and Next.js frontends.",
     },
     alternates: {
         canonical: "/services",
@@ -44,7 +48,7 @@ const servicesSchema = graph([
         url: `${SITE_URL}/services`,
         name: `Web Development Services — ${PERSON.name}`,
         description:
-            "Frontend, backend and full-stack web development services, testing, CMS & e-commerce and technical consulting.",
+            "PHP, Laravel, WordPress and WooCommerce development, React and Next.js frontends, performance optimization and test automation.",
         inLanguage: "en",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#person` },

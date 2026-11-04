@@ -9,16 +9,24 @@ const languages = [
 ];
 
 const skills = [
-  { name: "HTML", pct: 95 },
-  { name: "JavaScript", pct: 90 },
-  { name: "React.js", pct: 90 },
-  { name: "CSS", pct: 90 },
-  { name: "Next.js", pct: 88 },
   { name: "WordPress", pct: 85 },
   { name: "PHP", pct: 80 },
+  { name: "JavaScript", pct: 90 },
+  { name: "React.js", pct: 90 },
+  { name: "Next.js", pct: 88 },
+  { name: "HTML", pct: 95 },
+  { name: "CSS", pct: 90 },
 ];
 
 const extraSkills = [
+  "Laravel",
+  "WooCommerce",
+  "ACF",
+  "Gutenberg",
+  "MySQL",
+  "Composer",
+  "CodeIgniter",
+  "PrestaShop",
   "TailwindCSS",
   "GraphQL",
   "React Query",
@@ -50,13 +58,13 @@ const jobs = [
     years: "2013 — 2018",
     company: "Loud & Clear",
     role: "Full-Stack Developer",
-    blurb: "Custom WordPress themes and plugins that gave clients a unique, tailored digital presence.",
+    blurb: "Custom WordPress themes and plugins for agency clients, plus Laravel backend APIs.",
   },
   {
     years: "2013",
     company: "PixelTeh",
     role: "Full-Stack Developer",
-    blurb: "A year of intense agency work — custom WordPress builds, close client collaboration.",
+    blurb: "A year of intense agency work: custom WordPress themes and plugins, and CodeIgniter applications.",
   },
   {
     years: "2011 — 2013",
@@ -100,11 +108,11 @@ export const AboutContent: React.FC = () => {
           Nice to meet you — I&apos;m <span className="site-title-accent">Ruslan</span>.
         </h1>
         <p className="site-lead about-lead">
-          Senior full-stack developer with 15 years of experience building modern, scalable web applications. My
-          main focus is React, Next.js, TypeScript and TailwindCSS — creating high-performance, maintainable and
-          accessible interfaces. I also work with GraphQL, headless WordPress, React Query and SEO, and I&apos;ve
-          integrated my fair share of HubSpot and marketing tools. I value clean architecture, reusable components and
-          continuous improvement.
+          Senior PHP and WordPress developer with 15 years of experience. I started in 2011 writing WordPress themes
+          and plugins, moved on to CodeIgniter and Laravel backends, and today build everything from custom WordPress
+          and WooCommerce sites to Laravel APIs with React and Next.js frontends. I work remotely from Ukraine with US
+          and European clients, with daily overlap with US business hours. I value clean architecture, code that the
+          next developer can understand, and honest estimates.
         </p>
       </section>
 

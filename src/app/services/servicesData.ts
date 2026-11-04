@@ -28,6 +28,360 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    slug: "php-development",
+    title: "PHP Development",
+    h1: "Custom PHP Development Services",
+    metaTitle: "Hire a Senior PHP Developer — Custom PHP Development Services",
+    metaDescription:
+      "Senior PHP developer with 15 years of experience: custom PHP 8 applications, APIs, legacy code modernization and PHP version upgrades. Remote from Ukraine, working with US and EU teams.",
+    keywords: [
+      "hire PHP developer",
+      "senior PHP developer",
+      "freelance PHP developer",
+      "remote PHP developer",
+      "PHP developer Ukraine",
+      "custom PHP development services",
+      "PHP 8 upgrade",
+      "legacy PHP modernization",
+      "offshore PHP developer for US companies",
+    ],
+    desc:
+      "Custom PHP applications, APIs and integrations — plus upgrades and refactoring for legacy PHP code that still runs the business.",
+    intro:
+      "I have been writing PHP since 2011 — WordPress themes and plugins first, then CodeIgniter applications, then Laravel APIs. That is long enough to have worked on PHP from every era: procedural scripts with SQL in the templates, home-grown MVC frameworks, and modern typed PHP 8 with Composer and strict types. Most of the PHP work I get today falls into two buckets: building something new that should be maintainable for years, and taking over an existing PHP codebase that works but nobody on the team wants to touch any more.",
+    deliverables: [
+      "Custom PHP 8 applications structured with Composer, PSR autoloading and clear layers",
+      "REST APIs and third-party integrations: payments, CRMs, email, shipping, internal tools",
+      "PHP version upgrades (7.x to 8.x) with deprecations fixed before they become outages",
+      "Refactoring of legacy and procedural PHP into testable, modular code — incrementally",
+      "Database work: MySQL schema design, query optimization, safe data migrations",
+      "Code audits with a written report: security, performance and maintainability risks",
+    ],
+    sections: [
+      {
+        heading: "Modern PHP is a different language",
+        body:
+          "PHP 8 has typed properties, enums, readonly classes, match expressions and a JIT. A codebase written to take advantage of that — strict types, value objects, dependency injection — is as pleasant to maintain as anything in the JavaScript world. When I build new PHP I write it that way, and when the project calls for a framework I reach for [Laravel](/services/laravel-php-development) rather than reinventing routing and queues.",
+      },
+      {
+        heading: "Taking over a PHP codebase nobody wants to touch",
+        body:
+          "A lot of US companies run on PHP written years ago by a developer or agency that has since moved on. It works, it makes money, and every change feels risky. I start by getting it under version control, into a reproducible local environment and behind a deployment process that is not FTP. Then I add tests around the parts that matter and refactor in small, shippable steps. No rewrite fantasy — just a codebase that gets safer to change every week.",
+      },
+      {
+        heading: "PHP upgrades before your host forces them",
+        body:
+          "Hosting providers retire old PHP versions on their own schedule, and an application stuck on PHP 7.4 is one control-panel update away from a white screen. I run static analysis to find incompatibilities, fix deprecations, update dependencies, and verify the upgrade on staging against real traffic patterns. The same applies to [WordPress sites](/services/wordpress-development) carrying old plugins and themes.",
+      },
+    ],
+    faq: [
+      {
+        question: "Do you work with plain PHP, or only frameworks?",
+        answer:
+          "Both. Laravel is my default for new applications, but I regularly work in plain PHP, CodeIgniter, WordPress and custom in-house frameworks. The goal is to improve what you have, not to force a framework onto it.",
+      },
+      {
+        question: "Can you upgrade our application to PHP 8?",
+        answer:
+          "Yes. I audit the codebase and its dependencies for incompatibilities, fix them on a branch, and test on a staging environment before switching production. Most upgrades are a matter of days to a couple of weeks, depending on how many outdated dependencies are involved.",
+      },
+      {
+        question: "Why hire a PHP developer from Ukraine?",
+        answer:
+          "You get senior-level experience — fifteen years of shipping PHP for agencies and product teams — at a rate that is usually well below a comparable US contractor, with fluent English and working hours that overlap with the US business day. I explain the practical details on the [hire a PHP developer](/hire-php-developer) page.",
+      },
+      {
+        question: "Can you also build the frontend?",
+        answer:
+          "Yes. I am a full-stack developer: the PHP backend and a React or Next.js frontend, or a server-rendered PHP frontend if that suits the project better. One person owning both sides means fewer handoffs.",
+      },
+    ],
+    tags: ["PHP 8", "Composer", "MySQL", "REST API", "legacy modernization", "PHP upgrades"],
+    related: ["laravel-php-development", "wordpress-development", "wordpress-plugin-development"],
+    ogEyebrow: "PHP",
+    ogSubtitle: "Custom PHP 8 applications, APIs and legacy modernization.",
+  },
+  {
+    slug: "wordpress-development",
+    title: "WordPress Development",
+    h1: "Custom WordPress Development Services",
+    metaTitle: "Hire a WordPress Developer — Custom Themes, Blocks & Maintenance",
+    metaDescription:
+      "Senior WordPress developer since 2011: custom themes, Gutenberg blocks, ACF, performance, security and maintenance. Remote WordPress developer from Ukraine for US agencies and businesses.",
+    keywords: [
+      "hire WordPress developer",
+      "custom WordPress development",
+      "senior WordPress developer",
+      "freelance WordPress developer",
+      "WordPress developer Ukraine",
+      "custom WordPress theme development",
+      "Gutenberg block development",
+      "ACF developer",
+      "WordPress maintenance services",
+      "white label WordPress developer for agencies",
+    ],
+    desc:
+      "Custom WordPress themes, Gutenberg blocks and ACF builds that editors enjoy using — plus speed, security and ongoing maintenance.",
+    intro:
+      "WordPress was where my career started in 2011, and I have been building with it ever since — custom themes and plugins for agencies and their clients, then headless setups where WordPress feeds a Next.js frontend. What I bring to a WordPress project is the thing most WordPress sites are missing: a developer's discipline. Version control, a staging environment, a theme built from components rather than page-builder soup, and no plugin installed without asking what it costs in speed and security.",
+    deliverables: [
+      "Custom WordPress themes built from your design — no bloated multipurpose theme underneath",
+      "Custom Gutenberg blocks and ACF field groups that make editing safe and predictable",
+      "Custom post types, taxonomies and content models shaped around your business",
+      "Speed optimization: Core Web Vitals, caching, image delivery, plugin cleanup",
+      "Security hardening, updates and backups as an ongoing maintenance plan",
+      "White-label development for US agencies that need a reliable senior WordPress developer",
+    ],
+    sections: [
+      {
+        heading: "Themes built for editors, not just for launch day",
+        body:
+          "A WordPress site lives or dies on how it feels to edit six months after launch. I build themes from a set of reusable blocks with sensible ACF fields, so your marketing team can assemble new pages without breaking the layout or calling a developer. The design stays consistent because the editor only offers options that actually work.",
+      },
+      {
+        heading: "Fast WordPress is possible",
+        body:
+          "WordPress is not slow — the average WordPress site is slow, because of a heavy page builder, thirty plugins and an uncompressed hero image. I profile the site on real user data, remove what is not earning its place, and fix the [LCP, INP and CLS issues](/services/web-performance-optimization) at their cause. When a site genuinely outgrows a classic theme, [headless WordPress with Next.js](/services/headless-wordpress-development) is the next step.",
+      },
+      {
+        heading: "A white-label partner for agencies",
+        body:
+          "Many of my long-term WordPress clients are agencies. I spent five years at a web agency building custom WordPress themes and plugins for its clients, so I know the rhythm: tight deadlines, design handoffs from Figma, client feedback rounds and sites that must be handed over cleanly. I can work under your brand, inside your project management tools, and in your Slack.",
+      },
+    ],
+    faq: [
+      {
+        question: "Do you use page builders like Elementor?",
+        answer:
+          "I can work on existing Elementor or Divi sites, but for new builds I recommend custom Gutenberg blocks or ACF-based templates. They are faster, easier to maintain, and do not lock your content into a builder's shortcode format.",
+      },
+      {
+        question: "Can you take over and fix an existing WordPress site?",
+        answer:
+          "Yes, and it is one of the most common requests. I audit the theme, plugins, hosting and performance, give you a prioritized list of problems, and fix them in order of business impact — without taking the site offline.",
+      },
+      {
+        question: "Do you offer WordPress maintenance?",
+        answer:
+          "Yes: core, theme and plugin updates tested on staging first, backups, uptime and security monitoring, plus a block of development hours each month for small changes. It is the cheapest insurance a WordPress business site can buy.",
+      },
+      {
+        question: "Do you work with agencies in the US?",
+        answer:
+          "Yes. I work white-label with agencies, overlapping with the US business day for calls and stand-ups, and communicate in English via Slack, email and video calls.",
+      },
+    ],
+    tags: ["WordPress", "custom themes", "Gutenberg", "ACF", "maintenance", "white label"],
+    related: ["wordpress-plugin-development", "woocommerce-development", "headless-wordpress-development"],
+    ogEyebrow: "WordPress",
+    ogSubtitle: "Custom themes, Gutenberg blocks and ACF — built by a WordPress developer since 2011.",
+  },
+  {
+    slug: "wordpress-plugin-development",
+    title: "WordPress Plugin Development",
+    h1: "Custom WordPress Plugin Development",
+    metaTitle: "Custom WordPress Plugin Development — Hire a WordPress Plugin Developer",
+    metaDescription:
+      "Custom WordPress plugins built to WordPress coding standards: integrations with CRMs and APIs, custom admin tools, WooCommerce extensions and fixes for plugins that broke after an update.",
+    keywords: [
+      "custom WordPress plugin development",
+      "WordPress plugin developer",
+      "hire WordPress plugin developer",
+      "WordPress API integration",
+      "WordPress custom admin dashboard",
+      "fix WordPress plugin",
+      "WordPress REST API development",
+      "WooCommerce extension development",
+    ],
+    desc:
+      "Custom plugins for the features no off-the-shelf plugin gets quite right — API integrations, admin tools and business logic done properly.",
+    intro:
+      "Every WordPress business eventually hits the feature that no plugin in the directory quite covers. The usual workaround is stacking three plugins and a snippet from a forum, which works until the next update. A small custom plugin, written for exactly your workflow, is often cheaper over a year than the licences it replaces — and it does not break when a vendor changes direction. I have been writing WordPress plugins since 2011, from small utilities to integrations that sync thousands of records with external systems.",
+    deliverables: [
+      "Custom plugins following WordPress coding standards, with hooks instead of core edits",
+      "Integrations with CRMs, ERPs, marketing tools and payment providers via their APIs",
+      "Custom admin screens, settings pages and reports for your team",
+      "Custom REST API endpoints and WPGraphQL extensions for headless and mobile clients",
+      "Background processing with WP-Cron or Action Scheduler for heavy or scheduled jobs",
+      "Rescue work: fixing, securing or replacing abandoned and conflicting plugins",
+    ],
+    sections: [
+      {
+        heading: "Built the WordPress way",
+        body:
+          "A good plugin plays well with everything else on the site. That means actions and filters instead of edits to core or the theme, capability checks on every admin action, nonces on every form, escaped output and prepared queries. Those are the habits that separate a plugin you can update safely from one that becomes a security incident.",
+      },
+      {
+        heading: "Integrations that survive bad days",
+        body:
+          "External APIs time out, rate-limit and change. A plugin that syncs orders to a CRM or leads to HubSpot has to queue work, retry failures, log what happened and alert someone when it cannot recover. I design for the failure cases first, because those are what the business actually notices. Need the store side too? See [WooCommerce development](/services/woocommerce-development).",
+      },
+      {
+        heading: "When a plugin broke after an update",
+        body:
+          "A common call: a plugin was abandoned by its author, a PHP or WordPress update broke it, and the site depends on it. I diagnose the failure, patch it so the site is stable, and then recommend whether to maintain a fork, replace it with a maintained alternative, or rewrite the small part you actually use as a lean custom plugin. The underlying [PHP upgrade work](/services/php-development) is often part of the same job.",
+      },
+    ],
+    faq: [
+      {
+        question: "Who owns the plugin code?",
+        answer:
+          "You do. The code is delivered in your repository, documented, and yours to modify or hand to another developer. No licence keys or lock-in.",
+      },
+      {
+        question: "Can you extend an existing commercial plugin?",
+        answer:
+          "Usually yes, through the hooks and APIs the plugin exposes, without editing its files — so it stays updatable. If the plugin offers no extension points, I will tell you what the realistic options are.",
+      },
+      {
+        question: "How much does a custom plugin cost?",
+        answer:
+          "It depends on scope. A focused plugin with a settings page and one integration is typically a few days of work; a plugin with custom data models, admin reports and several integrations is measured in weeks. I give a fixed written estimate after a short scoping call.",
+      },
+    ],
+    tags: ["WordPress plugins", "PHP", "REST API", "WPGraphQL", "integrations", "WP-CLI"],
+    related: ["wordpress-development", "woocommerce-development", "php-development"],
+    ogEyebrow: "WordPress plugins",
+    ogSubtitle: "Custom plugins and integrations built to WordPress standards.",
+  },
+  {
+    slug: "woocommerce-development",
+    title: "WooCommerce Development",
+    h1: "WooCommerce Development Services",
+    metaTitle: "WooCommerce Development Services — Hire a WooCommerce Developer",
+    metaDescription:
+      "WooCommerce developer for custom stores, checkout customization, payment and shipping integrations, performance fixes and custom extensions. Senior PHP and WordPress developer since 2011.",
+    keywords: [
+      "WooCommerce development services",
+      "hire WooCommerce developer",
+      "WooCommerce developer",
+      "WooCommerce customization",
+      "WooCommerce checkout customization",
+      "WooCommerce speed optimization",
+      "custom WooCommerce plugin",
+      "WooCommerce payment gateway integration",
+    ],
+    desc:
+      "Custom WooCommerce stores, checkout and product customization, integrations and speed fixes for catalogues that have outgrown their theme.",
+    intro:
+      "WooCommerce runs a huge share of online stores because it is flexible and it lives inside WordPress, where your content already is. That flexibility is also its trap: after a few years most stores carry a dozen extensions fighting over the checkout, a theme that loads every script on every page, and an order table that makes the admin crawl. I build and fix WooCommerce stores with the same rules as any other PHP application — custom code where it pays off, extensions only where they earn their place, and performance measured rather than assumed.",
+    deliverables: [
+      "Custom WooCommerce themes and product, category and cart templates",
+      "Checkout customization: fields, steps, upsells, B2B pricing and validation",
+      "Payment, shipping, tax, ERP and inventory integrations",
+      "Custom WooCommerce extensions using hooks, not edits to core plugin files",
+      "Store speed optimization: catalogue queries, HPOS, caching, script cleanup",
+      "Product schema markup and SEO foundations for category and product pages",
+    ],
+    sections: [
+      {
+        heading: "The checkout is where money is lost",
+        body:
+          "Every unnecessary field, slow AJAX refresh and surprise shipping cost at checkout loses customers who had already decided to buy. I customize the checkout through WooCommerce hooks and blocks — removing friction, adding what your business genuinely needs, and keeping it updatable. Anything with custom business logic is packaged as a [custom plugin](/services/wordpress-plugin-development) rather than dumped into functions.php.",
+      },
+      {
+        heading: "Stores that stay fast at real product counts",
+        body:
+          "A store that was quick with fifty products can grind with five thousand. Slow category filters, uncached cart fragments and heavy admin order screens are the usual suspects. I profile queries, move to high-performance order storage where it makes sense, and fix the [Core Web Vitals](/services/web-performance-optimization) on the pages where customers browse.",
+      },
+      {
+        heading: "Headless when the theme is the limit",
+        body:
+          "For stores with serious traffic or a design a theme cannot express, a headless storefront in Next.js can sit in front of WooCommerce while it keeps handling orders, payments and stock. It is a real gain in the right situation and overkill in many others — the broader trade-offs are on the [e-commerce development](/services/ecommerce-development) page.",
+      },
+    ],
+    faq: [
+      {
+        question: "Can you fix a slow WooCommerce store without rebuilding it?",
+        answer:
+          "Almost always. Most of the slowness comes from a few sources — extensions, uncached queries, theme scripts and images — that can be fixed on the existing store. A rebuild is a last resort.",
+      },
+      {
+        question: "Can you integrate a payment provider or ERP that has no plugin?",
+        answer:
+          "Yes. I build the integration as a custom extension against the provider's API, with logging and retries, so failures are visible and recoverable instead of silently losing orders.",
+      },
+      {
+        question: "Do you work on WooCommerce subscriptions and B2B stores?",
+        answer:
+          "Yes — subscription flows, role-based and wholesale pricing, quote requests, minimum order rules and custom approval steps are all common WooCommerce customization work.",
+      },
+    ],
+    tags: ["WooCommerce", "WordPress", "PHP", "checkout", "payment gateways", "HPOS"],
+    related: ["wordpress-plugin-development", "ecommerce-development", "wordpress-development"],
+    ogEyebrow: "WooCommerce",
+    ogSubtitle: "Custom stores, smoother checkouts and integrations that do not lose orders.",
+  },
+  {
+    slug: "laravel-php-development",
+    title: "Laravel Development",
+    h1: "Laravel Development Services — APIs & Backends",
+    metaTitle: "Hire a Laravel Developer — Laravel API & Backend Development",
+    metaDescription:
+      "Backend development in Laravel and PHP: REST and GraphQL APIs, database design, integrations and legacy modernization — including CodeIgniter applications that need a way forward.",
+    keywords: [
+      "Laravel development services",
+      "PHP backend development",
+      "hire Laravel developer",
+      "Laravel developer Ukraine",
+      "remote Laravel developer",
+      "Laravel API development",
+      "CodeIgniter to Laravel migration",
+      "REST API development",
+      "GraphQL API development",
+    ],
+    desc:
+      "Laravel and PHP backends — REST and GraphQL APIs, database design, third-party integrations, and a path forward for legacy applications.",
+    intro:
+      "PHP pays a lot of bills and runs a lot of businesses, and a well-structured Laravel application is a genuinely pleasant thing to work in. I build backends where the domain logic lives in the domain rather than in controllers, where the database schema was designed rather than accumulated, and where the API contract is something a frontend team can rely on. I also take on the less glamorous version of this: CodeIgniter and legacy PHP applications that still work but nobody wants to touch.",
+    deliverables: [
+      "Laravel applications with domain logic out of controllers and into services",
+      "REST or GraphQL APIs with versioning, validation and error contracts a client can trust",
+      "Database schema design and migrations, including indexing for the queries you actually run",
+      "Authentication, authorization and role handling that survives audit",
+      "Third-party integrations: payments, email, storage, external APIs",
+      "Legacy modernization paths for CodeIgniter and older PHP without a full rewrite",
+    ],
+    sections: [
+      {
+        heading: "APIs the frontend can rely on",
+        body:
+          "Most friction between frontend and backend teams comes from contracts that change silently. I define response shapes and error formats up front, validate at the boundary, and version anything public. Being full-stack — the [React frontend](/services/react-development) as well as the API behind it — means I have been on the receiving end of the alternative often enough to care.",
+      },
+      {
+        heading: "Legacy PHP without the rewrite fantasy",
+        body:
+          "A ten-year-old CodeIgniter application that processes real orders is not going to be rewritten in one go, whatever the plan says. The realistic path is strangling it gradually — new features in a modern Laravel service, old routes moved across one at a time, both running side by side until the old one is empty — with [regression tests](/services/test-automation) proving each moved route still behaves. Less dramatic, far more likely to finish.",
+      },
+      {
+        heading: "Databases designed, not accumulated",
+        body:
+          "Schema problems are the most expensive kind to fix late, because data has already accumulated in whatever shape you allowed. I would rather spend a day on the schema and the indexes at the start than a week on query optimization once the table has millions of rows.",
+      },
+    ],
+    faq: [
+      {
+        question: "Do you work with legacy PHP that is not Laravel?",
+        answer:
+          "Yes. CodeIgniter, older custom PHP, and applications where the framework is essentially whatever the previous developer invented. I audit it, get it under version control and into a sane deployment pipeline, and then we talk about modernization.",
+      },
+      {
+        question: "Can you build both the API and the frontend that consumes it?",
+        answer:
+          "That is the usual arrangement. One person owning both sides means the API is shaped by what the frontend actually needs, and there is nobody to blame when something does not line up.",
+      },
+      {
+        question: "REST or GraphQL?",
+        answer:
+          "REST for straightforward resource access and public APIs. GraphQL when clients need wildly different slices of the same data — content-heavy frontends being the classic case. I will recommend one and explain why rather than defaulting to whichever is fashionable.",
+      },
+    ],
+    tags: ["Laravel", "PHP", "Node.js", "REST", "GraphQL", "CodeIgniter"],
+    related: ["php-development", "wordpress-plugin-development", "react-development"],
+    ogEyebrow: "Backend",
+    ogSubtitle: "Laravel, PHP and Node APIs with contracts you can rely on.",
+  },
+  {
     slug: "nextjs-development",
     title: "Next.js Development",
     h1: "Next.js Development Services",
@@ -300,73 +654,6 @@ export const services: Service[] = [
     ogSubtitle: "WordPress to Next.js with your rankings intact.",
   },
   {
-    slug: "laravel-php-development",
-    title: "Laravel & PHP Development",
-    h1: "Laravel & PHP Backend Development Services",
-    metaTitle: "Laravel & PHP Development Services — Backend & API Development",
-    metaDescription:
-      "Backend development in Laravel and PHP: REST and GraphQL APIs, database design, integrations and legacy modernization — including CodeIgniter applications that need a way forward.",
-    keywords: [
-      "Laravel development services",
-      "PHP backend development",
-      "hire Laravel developer",
-      "Laravel API development",
-      "CodeIgniter to Laravel migration",
-      "REST API development",
-      "GraphQL API development",
-    ],
-    desc:
-      "Laravel and PHP backends — REST and GraphQL APIs, database design, third-party integrations, and a path forward for legacy applications.",
-    intro:
-      "PHP pays a lot of bills and runs a lot of businesses, and a well-structured Laravel application is a genuinely pleasant thing to work in. I build backends where the domain logic lives in the domain rather than in controllers, where the database schema was designed rather than accumulated, and where the API contract is something a frontend team can rely on. I also take on the less glamorous version of this: CodeIgniter and legacy PHP applications that still work but nobody wants to touch.",
-    deliverables: [
-      "Laravel applications with domain logic out of controllers and into services",
-      "REST or GraphQL APIs with versioning, validation and error contracts a client can trust",
-      "Database schema design and migrations, including indexing for the queries you actually run",
-      "Authentication, authorization and role handling that survives audit",
-      "Third-party integrations: payments, email, storage, external APIs",
-      "Legacy modernization paths for CodeIgniter and older PHP without a full rewrite",
-    ],
-    sections: [
-      {
-        heading: "APIs the frontend can rely on",
-        body:
-          "Most friction between frontend and backend teams comes from contracts that change silently. I define response shapes and error formats up front, validate at the boundary, and version anything public. Being full-stack — the [React frontend](/services/react-development) as well as the API behind it — means I have been on the receiving end of the alternative often enough to care.",
-      },
-      {
-        heading: "Legacy PHP without the rewrite fantasy",
-        body:
-          "A ten-year-old CodeIgniter application that processes real orders is not going to be rewritten in one go, whatever the plan says. The realistic path is strangling it gradually — new features in a modern Laravel service, old routes moved across one at a time, both running side by side until the old one is empty — with [regression tests](/services/test-automation) proving each moved route still behaves. Less dramatic, far more likely to finish.",
-      },
-      {
-        heading: "Databases designed, not accumulated",
-        body:
-          "Schema problems are the most expensive kind to fix late, because data has already accumulated in whatever shape you allowed. I would rather spend a day on the schema and the indexes at the start than a week on query optimization once the table has millions of rows.",
-      },
-    ],
-    faq: [
-      {
-        question: "Do you work with legacy PHP that is not Laravel?",
-        answer:
-          "Yes. CodeIgniter, older custom PHP, and applications where the framework is essentially whatever the previous developer invented. I audit it, get it under version control and into a sane deployment pipeline, and then we talk about modernization.",
-      },
-      {
-        question: "Can you build both the API and the frontend that consumes it?",
-        answer:
-          "That is the usual arrangement. One person owning both sides means the API is shaped by what the frontend actually needs, and there is nobody to blame when something does not line up.",
-      },
-      {
-        question: "REST or GraphQL?",
-        answer:
-          "REST for straightforward resource access and public APIs. GraphQL when clients need wildly different slices of the same data — content-heavy frontends being the classic case. I will recommend one and explain why rather than defaulting to whichever is fashionable.",
-      },
-    ],
-    tags: ["Laravel", "PHP", "Node.js", "REST", "GraphQL", "CodeIgniter"],
-    related: ["react-development", "headless-wordpress-development", "ecommerce-development"],
-    ogEyebrow: "Backend",
-    ogSubtitle: "Laravel, PHP and Node APIs with contracts you can rely on.",
-  },
-  {
     slug: "web-performance-optimization",
     title: "Web Performance Optimization",
     h1: "Web Performance Optimization & Core Web Vitals",
@@ -483,7 +770,7 @@ export const services: Service[] = [
       {
         question: "Which e-commerce platforms do you work with?",
         answer:
-          "PrestaShop and WordPress-based commerce are where I have the most depth, plus headless setups where a Next.js frontend sits on top of a commerce API. If you are on a platform I have not named, tell me which — the frontend and integration work transfers.",
+          "PrestaShop and [WooCommerce](/services/woocommerce-development) are where I have the most depth, plus headless setups where a Next.js frontend sits on top of a commerce API. If you are on a platform I have not named, tell me which — the frontend and integration work transfers.",
       },
       {
         question: "Can you improve my store without rebuilding it?",
@@ -497,7 +784,7 @@ export const services: Service[] = [
       },
     ],
     tags: ["PrestaShop", "headless commerce", "Next.js", "product schema", "checkout", "integrations"],
-    related: ["headless-wordpress-development", "web-performance-optimization", "laravel-php-development"],
+    related: ["woocommerce-development", "headless-wordpress-development", "web-performance-optimization"],
     ogEyebrow: "E-commerce",
     ogSubtitle: "Fast catalogues, clean checkouts, storefronts that convert.",
   },

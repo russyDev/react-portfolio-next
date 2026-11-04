@@ -3,17 +3,33 @@ import Link from "next/link";
 import { SitePage, SiteFooter } from "@/components/site";
 import { Service, getService } from "../servicesData";
 import { RichText } from "./RichText";
+import { posts } from "@/app/blog/postsData";
 import "./services.css";
 import "./serviceDetail.css";
 
-type Props = {
-  service: Service;
+type Crumb = {
+  label: string;
+  href?: string;
 };
 
-export const ServiceDetail: FC<Props> = ({ service }) => {
+type Props = {
+  service: Service;
+  crumbs?: Crumb[];
+  footerNote?: string;
+};
+
+export const ServiceDetail: FC<Props> = ({ service, crumbs, footerNote }) => {
+  const trail: Crumb[] = crumbs ?? [
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: service.title },
+  ];
+
   const related = service.related
     .map((slug) => getService(slug))
     .filter((item): item is Service => Boolean(item));
+
+  const articles = posts.filter((post) => post.relatedServices.includes(service.slug)).slice(0, 3);
 
   return (
     <SitePage>
@@ -21,11 +37,12 @@ export const ServiceDetail: FC<Props> = ({ service }) => {
         <div className="service-detail-main">
           <header className="service-detail-header">
             <nav className="service-detail-crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <Link href="/services">Services</Link>
-              <span>/</span>
-              <span>{service.title}</span>
+              {trail.map((crumb, index) => (
+                <React.Fragment key={crumb.label}>
+                  {index > 0 && <span>/</span>}
+                  {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span>{crumb.label}</span>}
+                </React.Fragment>
+              ))}
             </nav>
             <h1 className="site-page-title">{service.h1}</h1>
             <p className="service-detail-intro">{service.intro}</p>
@@ -53,7 +70,9 @@ export const ServiceDetail: FC<Props> = ({ service }) => {
               {service.faq.map((item) => (
                 <details key={item.question} className="service-detail-faq-item">
                   <summary>{item.question}</summary>
-                  <p>{item.answer}</p>
+                  <p>
+                    <RichText text={item.answer} />
+                  </p>
                 </details>
               ))}
             </div>
@@ -94,7 +113,21 @@ export const ServiceDetail: FC<Props> = ({ service }) => {
         </section>
       )}
 
-      <SiteFooter note={`Need ${service.title.toLowerCase()}?`} />
+      {articles.length > 0 && (
+        <section className="service-detail-related">
+          <h2 className="site-section-title">Related articles</h2>
+          <div className="service-detail-related-grid">
+            {articles.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="service-detail-related-card">
+                <span className="service-detail-related-title">{post.title}</span>
+                <span className="service-detail-related-desc">{post.excerpt}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <SiteFooter note={footerNote ?? `Need ${service.title.toLowerCase()}?`} />
     </SitePage>
   );
 };
