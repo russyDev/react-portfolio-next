@@ -19,21 +19,13 @@ const fetchSitemapPaths = async (sitemapUrl: string) => {
 };
 
 module.exports = defineConfig({
-  allowCypressEnv: true,
-
   e2e: {
-    async setupNodeEvents(o: any, config: any) {
-      const [pages] = await Promise.all([
-        fetchSitemapPaths(config.env.sitemap),
-       
-      ]);
-      config.env.pages = pages;
+    baseUrl: 'https://ruslan-dev.com',
+    async setupNodeEvents(_on: any, config: any) {
+      const sitemap = new URL('/sitemap.xml', config.baseUrl).href;
+      config.expose = { ...config.expose, pages: await fetchSitemapPaths(sitemap) };
       return config;
     },
-  },
-  env: {
-    testUrl: 'https://ruslan-dev.com/',
-    sitemap: 'https://ruslan-dev.com/sitemap.xml',
   },
 
   viewportWidth: 1920,

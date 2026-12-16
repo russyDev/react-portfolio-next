@@ -1,13 +1,17 @@
-name: End-to-End Tests
+name: Production E2E
 
 on:
   deployment_status:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   cypress-run:
     name: Cypress
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     if: >
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
@@ -17,31 +21,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.deployment_status.deployment.sha || github.sha }}
+          ref: ${{ github.event.deployment.sha || github.sha }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 24
+          cache: npm
 
-      - name: Run Cypress Tests
+      - name: Run Cypress against production
         uses: cypress-io/github-action@v6
         with:
           command: npm run cypress:run
-
-    #   - name: Upload screenshots
-    #     if: failure()
-    #     uses: actions/upload-artifact@v4
-    #     with:
-    #       name: cypress-screenshots
-    #       path: cypress/screenshots
-    #       if-no-files-found: ignore
-
-    #   - name: Upload videos
-    #     if: always()
-    #     uses: actions/upload-artifact@v4
-    #     with:
-    #       name: cypress-videos
-    #       path: cypress/videos
-    #       if-no-files-found: ignore
+        env:
+          CYPRESS_BASE_URL: https://ruslan-dev.com
