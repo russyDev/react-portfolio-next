@@ -1,7 +1,5 @@
 import React, { CSSProperties, FC } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import portrait from "@/assets/user-removebg.png";
 import { Arrow, CV_URL, SiteCta, SitePage } from "@/components/site";
 import { PERSON } from "@/lib/seo";
 
@@ -82,9 +80,6 @@ export const AboutContent: FC = () => (
 
     <section className="ww hero-media">
       <div className="zoom" style={{ maxWidth: 1080, margin: "0 auto" }}>
-        <div className="portrait">
-          <Image src={portrait} alt="Ruslan Kolibabchuk" priority sizes="(max-width: 600px) 90vw, 440px" />
-        </div>
         <div className="grid facts" style={{ "--min": "220px" } as CSSProperties}>
           <div className="fact">
             <div className="lab">Location</div>
