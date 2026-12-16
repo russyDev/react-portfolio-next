@@ -39,13 +39,14 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Install Cypress binary
+        run: npx cypress install
+
       - name: Run Cypress against the build
-        uses: cypress-io/github-action@v6
-        with:
-          install: false
-          start: npm run start
-          wait-on: http://localhost:3000
-          command: npm run cypress:run
+        run: |
+          npm run start &
+          curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://localhost:3000
+          npm run cypress:run
         env:
           CYPRESS_BASE_URL: http://localhost:3000
 

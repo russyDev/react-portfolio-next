@@ -29,9 +29,13 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Cypress binary
+        run: npx cypress install
+
       - name: Run Cypress against production
-        uses: cypress-io/github-action@v6
-        with:
-          command: npm run cypress:run
+        run: npm run cypress:run
         env:
           CYPRESS_BASE_URL: https://ruslan-dev.com
