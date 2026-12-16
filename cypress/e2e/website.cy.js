@@ -20,6 +20,26 @@ describe('testing website', () => {
       .should('eq', 404);
   });
 
+  it('should reveal every line of the agent session', () => {
+    cy.visit('/');
+    cy.get('.type > div, .chk > div, .approve', { timeout: 10000 }).should(($rows) => {
+      expect($rows).to.have.length(13);
+      $rows.each((_index, row) => {
+        expect(Number(getComputedStyle(row).opacity), row.textContent).to.be.closeTo(1, 0.01);
+      });
+    });
+  });
+
+  it('should fill a wide screen with the technology marquee', () => {
+    cy.viewport(3840, 1200);
+    cy.visit('/');
+    cy.get('.mq').should(($track) => {
+      const copies = Number($track[0].style.getPropertyValue('--copies'));
+      const visibleAtLoopEnd = $track[0].scrollWidth * (1 - 1 / copies);
+      expect(visibleAtLoopEnd).to.be.greaterThan(3840);
+    });
+  });
+
   it('should filter services', () => {
     cy.visit('/services');
     cy.contains('button', 'PHP & Laravel').click().should('have.attr', 'aria-pressed', 'true');

@@ -38,6 +38,9 @@ const stack = [
   "MCP",
 ];
 
+const MARQUEE_COPIES = 5;
+const marquee = Array.from({ length: MARQUEE_COPIES }, () => stack).flat();
+
 const approach = [
   { title: "Spec first", text: "Scope, acceptance criteria and tests before a line of code." },
   { title: "Agent drafts", text: "Claude Code and Cursor work on a branch, in small diffs." },
@@ -214,8 +217,8 @@ export const HomeContent: FC = () => {
           ))}
         </div>
         <div className="mq-wrap" aria-hidden="true">
-          <div className="mq mono">
-            {[...stack, ...stack].map((item, index) => (
+          <div className="mq mono" style={{ "--copies": MARQUEE_COPIES } as CSSProperties}>
+            {marquee.map((item, index) => (
               <span key={index}>{item}</span>
             ))}
           </div>
