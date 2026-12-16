@@ -1,7 +1,6 @@
 import React, { CSSProperties, FC } from "react";
 import Link from "next/link";
 import { Arrow, CV_URL, SiteCta, SitePage } from "@/components/site";
-import { PERSON } from "@/lib/seo";
 
 const principles = [
   { title: "AI drafts. I decide.", text: "I own the architecture, the security and every merge." },
@@ -99,9 +98,9 @@ export const AboutContent: FC = () => (
           <div className="fact">
             <div className="lab">Email</div>
             <div className="fact-value">
-              <a href={`mailto:${PERSON.email}`}>
+              <Link href="/contact">
                 Write to me <Arrow />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
