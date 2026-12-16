@@ -1,19 +1,10 @@
-"use client";
-import React, { FC, ReactNode, useEffect, useState } from "react";
+import React, { FC, ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { fontVariables } from "./fonts";
-import { services } from "@/app/services/servicesData";
+import { PERSON } from "@/lib/seo";
+import { SiteNav } from "./SiteNav";
 import "./site.css";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/hire-php-developer", label: "Hire PHP dev" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
+export const CV_URL = "/CV-Kolibabchuk.pdf";
 
 export const socialLinks = [
   { href: "https://www.linkedin.com/in/ruslan-kolibabchuk/", label: "LinkedIn" },
@@ -21,128 +12,104 @@ export const socialLinks = [
   { href: "https://www.facebook.com/ruslan.kolibabcuk/", label: "Facebook" },
 ];
 
-const useSiteTheme = () => {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+const footerColumns = [
+  {
+    title: "Services",
+    links: [
+      { href: "/services/wordpress-to-nextjs-migration", label: "WordPress to Next.js" },
+      { href: "/services/wordpress-development", label: "WordPress & WooCommerce" },
+      { href: "/services/laravel-php-development", label: "Laravel & PHP" },
+      { href: "/services", label: "All services" },
+    ],
+  },
+  {
+    title: "Writing",
+    links: [
+      { href: "/blog", label: "All articles" },
+      { href: "/blog/why-is-my-woocommerce-store-slow", label: "Performance" },
+      { href: "/blog/upgrade-php-7-4-to-php-8", label: "PHP upgrades" },
+    ],
+  },
+];
 
-  useEffect(() => {
-    const saved = localStorage.getItem("theme") as "light" | "dark" | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = saved || (prefersDark ? "dark" : "light");
-    setTheme(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
-  }, []);
+export const Arrow: FC = () => (
+  <span className="ar" aria-hidden="true">›</span>
+);
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.classList.toggle("dark", next === "dark");
-    localStorage.setItem("theme", next);
-  };
-
-  return { theme, toggleTheme };
-};
-
-export const SiteNav: FC = () => {
-  const pathname = usePathname();
-  const { theme, toggleTheme } = useSiteTheme();
-
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-
-  const linkClass = (href: string) =>
-    isActive(href) ? "site-nav-link-active" : "site-nav-link";
-
-  return (
-    <>
-      <nav className="site-nav">
-        <Link href="/" className="site-logo">
-          <div className="site-logo-mark">R</div>
-          <span className="site-logo-name">Ruslan K.</span>
-        </Link>
-        <div className="site-nav-links">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={linkClass(link.href)}>
-              {link.label}
-            </Link>
-          ))}
-          <button onClick={toggleTheme} className="site-theme-btn" aria-label="Toggle dark mode">
-            {theme === "light" ? "☾ Dark" : "☀ Light"}
-          </button>
-          <Link href="/contact" className="site-nav-cta">
-            Say hello
-          </Link>
-        </div>
-      </nav>
-      <div className="site-mobile-nav">
-        {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} className={linkClass(link.href)}>
-            {link.label}
-          </Link>
-        ))}
-      </div>
-    </>
-  );
-};
-
-type SitePageProps = {
-  children: ReactNode;
-};
-
-export const SitePage: FC<SitePageProps> = ({ children }) => (
-  <div className={`site ${fontVariables}`}>
-    <SiteNav />
+const FooterColumn: FC<{ title: string; children: ReactNode }> = ({ title, children }) => (
+  <div className="foot-col">
+    <span>{title}</span>
     {children}
   </div>
 );
 
-type SiteFooterProps = {
-  note: string;
-};
-
-export const SiteFooterServices: FC = () => (
-  <nav className="site-footer-services" aria-label="Services">
-    <div className="site-footer-services-title">Services</div>
-    <div className="site-footer-services-grid">
-      {services.map((service) => (
-        <Link key={service.slug} href={`/services/${service.slug}`}>
-          {service.title}
+const SiteFooter: FC = () => {
+  const [servicesColumn, writingColumn] = footerColumns.map((column) => (
+    <FooterColumn key={column.title} title={column.title}>
+      {column.links.map((link) => (
+        <Link key={link.href} href={link.href}>
+          {link.label}
         </Link>
       ))}
-    </div>
-  </nav>
-);
+    </FooterColumn>
+  ));
 
-export const SiteFooter: FC<SiteFooterProps> = ({ note }) => (
-  <>
-    <SiteFooterServices />
-    <footer className="site-footer">
-    <div className="site-footer-note">
-      {note}{" "}
-      <Link href="/contact" className="site-link-accent" style={{ fontSize: "inherit" }}>
-        Let&apos;s talk →
-      </Link>
-    </div>
-    <div className="site-footer-links">
-      {socialLinks.map((link) => (
-        <a
-          key={link.label}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="site-footer-link"
-        >
-          {link.label}
-        </a>
-      ))}
-      <span>© 2026 Ruslan K.</span>
-    </div>
+  return (
+    <footer className="foot">
+      <div className="w foot-in">
+        <div className="foot-cols">
+          {servicesColumn}
+          <FooterColumn title="Work with me">
+            <Link href="/hire-php-developer">Hire a PHP developer</Link>
+            <Link href="/testimonials">Testimonials</Link>
+            <a href={CV_URL} download>Download CV</a>
+          </FooterColumn>
+          {writingColumn}
+          <FooterColumn title="Elsewhere">
+            {socialLinks.map((link) => (
+              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+            <a href={`mailto:${PERSON.email}`}>Email</a>
+          </FooterColumn>
+        </div>
+        <div className="foot-end">
+          <span>Copyright © 2026 Ruslan Kolibabchuk. Designed and built in Ukraine.</span>
+          <span>Ukraine · Remote worldwide</span>
+        </div>
+      </div>
     </footer>
-  </>
+  );
+};
+
+export const SitePage: FC<{ children: ReactNode }> = ({ children }) => (
+  <div className="site">
+    <SiteNav />
+    <main>{children}</main>
+    <SiteFooter />
+  </div>
 );
 
-export const SiteFooterMinimal: FC = () => (
-  <footer className="site-footer-minimal">
-    <span>© 2026 Ruslan K. All rights reserved.</span>
-    <span className="site-footer-mono">built with care · exit code 0</span>
-  </footer>
+type CtaProps = {
+  title: string;
+  text: string;
+  action: string;
+};
+
+export const SiteCta: FC<CtaProps> = ({ title, text, action }) => (
+  <section className="band-dark">
+    <div className="w pad-lg intro">
+      <h2 className="d1 grad reveal">{title}</h2>
+      <p className="lead reveal mw-620">{text}</p>
+      <div className="actions reveal">
+        <Link href="/contact" className="pill pill-l">
+          {action}
+        </Link>
+        <a href={`mailto:${PERSON.email}`} className="chev">
+          {PERSON.email} <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
 );

@@ -48,7 +48,7 @@ export const RichText: FC<Props> = ({ text }) => (
     {tokenize(text).map((token, index) => {
       if (token.type === "link") {
         return (
-          <Link key={index} href={token.href} className="service-detail-inline-link">
+          <Link key={index} href={token.href}>
             {token.label}
           </Link>
         );

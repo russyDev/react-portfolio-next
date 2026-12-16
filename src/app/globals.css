@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-* {
-    font-family: "inter", sans-serif;
-}
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 body {

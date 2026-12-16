@@ -1,68 +1,82 @@
-import React, { FC } from "react";
-import Link from "next/link";
-import { SitePage, SiteFooter } from "@/components/site";
-import { TestimonialCard, TestimonialFeature } from "@/components/testimonials";
-import { testimonials, LINKEDIN_RECOMMENDATIONS_URL } from "../testimonialsData";
-import "./testimonialsPage.css";
+import React, { CSSProperties, FC } from "react";
+import { Arrow, SiteCta, SitePage } from "@/components/site";
+import {
+  Testimonial,
+  testimonials,
+  formatTestimonialDate,
+  LINKEDIN_RECOMMENDATIONS_URL,
+} from "../testimonialsData";
 
-const themes = [
-  { label: "Delivers on time", source: "Maxim Markin, my direct manager" },
-  { label: "Cares about quality", source: "Roman Kukin, teammate" },
-  { label: "Thinks through design", source: "Alexander Galvez, Sphera" },
-];
+const Person: FC<{ item: Testimonial }> = ({ item }) => (
+  <div className="person">
+    <span className="mark" aria-hidden="true">
+      {item.initials}
+    </span>
+    <span>
+      <a href={item.linkedin} target="_blank" rel="noopener noreferrer">
+        {item.name}
+      </a>
+      <span className="person-meta">
+        {item.relation} · {formatTestimonialDate(item.date)}
+      </span>
+    </span>
+  </div>
+);
+
+const FullText: FC<{ item: Testimonial }> = ({ item }) => (
+  <details className="full">
+    <summary>
+      Read the full recommendation <Arrow />
+    </summary>
+    {item.quote.map((paragraph) => (
+      <p key={paragraph}>{paragraph}</p>
+    ))}
+  </details>
+);
 
 export const TestimonialsContent: FC = () => {
   const [featured, ...rest] = testimonials;
 
   return (
     <SitePage>
-      <section className="tp-header">
-        <div className="site-eyebrow">{"// recommendations"}</div>
-        <h1 className="site-page-title">
-          Don&apos;t take my word for it, <span className="site-title-accent-italic">take theirs</span>.
-        </h1>
-        <p className="site-lead tp-lead">
-          Recommendations from managers, product leads and engineers I&apos;ve worked with, copied word for word from
-          LinkedIn, where you can check every one of them.
+      <section className="w hero hero-center">
+        <p className="eyebrow rise r1">Testimonials</p>
+        <h1 className="d1 rise r2">People I&apos;ve shipped with.</h1>
+        <p className="lead rise r3 mw-620">
+          Recommendations from managers and colleagues, published on LinkedIn.
         </p>
-        <div className="tp-themes">
-          {themes.map((theme) => (
-            <div key={theme.label} className="tp-theme">
-              <span className="tp-theme-label">{theme.label}</span>
-              <span className="tp-theme-source">{theme.source}</span>
-            </div>
+        <a href={LINKEDIN_RECOMMENDATIONS_URL} target="_blank" rel="noopener noreferrer" className="chev rise r4">
+          View all on LinkedIn <Arrow />
+        </a>
+      </section>
+
+      <section className="band-dark" style={{ marginTop: 90 }}>
+        <div className="w pad-lg intro" style={{ gap: 30 }}>
+          <blockquote className="quote quote-xl grad reveal">“{featured.highlight}”</blockquote>
+          <Person item={featured} />
+          <FullText item={featured} />
+        </div>
+      </section>
+
+      <section className="band-mist">
+        <div className="w pad grid stagger" style={{ "--min": "420px" } as CSSProperties}>
+          {rest.map((item) => (
+            <figure key={item.id} className="tile testimonial">
+              <blockquote>“{item.highlight}”</blockquote>
+              <FullText item={item} />
+              <figcaption>
+                <Person item={item} />
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
 
-      <section className="tp-section">
-        <TestimonialFeature item={featured} />
-      </section>
-
-      <section className="tp-section tp-grid">
-        {rest.map((item) => (
-          <TestimonialCard key={item.id} item={item} full />
-        ))}
-      </section>
-
-      <section className="tp-verify">
-        <div>
-          <h2 className="site-section-title">Every word is verifiable.</h2>
-          <p className="tp-verify-text">
-            These recommendations are public on my LinkedIn profile, and each author&apos;s profile is linked above.
-          </p>
-        </div>
-        <div className="tp-verify-actions">
-          <a href={LINKEDIN_RECOMMENDATIONS_URL} target="_blank" rel="noopener noreferrer" className="tp-btn-outline">
-            See them on LinkedIn ↗
-          </a>
-          <Link href="/hire-php-developer" className="tp-btn">
-            Hire me →
-          </Link>
-        </div>
-      </section>
-
-      <SiteFooter note="Want to work together?" />
+      <SiteCta
+        title="Want to be next?"
+        text="Start with a small paid task and see how it feels."
+        action="Let's talk"
+      />
     </SitePage>
   );
 };

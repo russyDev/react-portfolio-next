@@ -1,49 +1,48 @@
 import React, { FC } from "react";
 import Link from "next/link";
-import { SitePage, SiteFooter } from "@/components/site";
+import { Arrow, SitePage } from "@/components/site";
+import { Faq } from "@/components/site/Faq";
 import { RichText } from "@/app/services/components/RichText";
-import { getService, Service } from "@/app/services/servicesData";
 import { Post, PostBlock, posts, formatDate, readingMinutes } from "../postsData";
-import "@/app/services/components/services.css";
-import "@/app/services/components/serviceDetail.css";
-import "./blog.css";
+import { CodeBlock } from "./CodeBlock";
+import { Toc } from "./Toc";
+
+const headingId = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const faqHeading = { id: "faq", text: "FAQ" };
 
 const Block: FC<{ block: PostBlock }> = ({ block }) => {
   switch (block.type) {
     case "h2":
-      return <h2>{block.text}</h2>;
+      return <h2 id={headingId(block.text)}>{block.text}</h2>;
     case "h3":
       return <h3>{block.text}</h3>;
     case "ul":
+    case "ol": {
+      const List = block.type;
       return (
-        <ul>
+        <List>
           {block.items.map((item) => (
             <li key={item}>
               <RichText text={item} />
             </li>
           ))}
-        </ul>
+        </List>
       );
-    case "ol":
-      return (
-        <ol>
-          {block.items.map((item) => (
-            <li key={item}>
-              <RichText text={item} />
-            </li>
-          ))}
-        </ol>
-      );
+    }
     case "code":
-      return (
-        <pre className="blog-code" data-lang={block.lang}>
-          <code>{block.code}</code>
-        </pre>
-      );
+      return <CodeBlock lang={block.lang} code={block.code} />;
     case "note":
       return (
-        <aside className="blog-note">
-          <RichText text={block.text} />
+        <aside className="note">
+          <span className="mark" aria-hidden="true">i</span>
+          <p>
+            <RichText text={block.text} />
+          </p>
         </aside>
       );
     default:
@@ -55,107 +54,72 @@ const Block: FC<{ block: PostBlock }> = ({ block }) => {
   }
 };
 
-type Props = {
-  post: Post;
-};
+export const PostDetail: FC<{ post: Post }> = ({ post }) => {
+  const headings = post.blocks.flatMap((block) =>
+    block.type === "h2" ? [{ id: headingId(block.text), text: block.text }] : [],
+  );
+  const toc = post.faq.length > 0 ? [...headings, faqHeading] : headings;
 
-export const PostDetail: FC<Props> = ({ post }) => {
-  const services = post.relatedServices
-    .map((slug) => getService(slug))
-    .filter((item): item is Service => Boolean(item));
-
-  const morePosts = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  const others = posts.filter((item) => item.slug !== post.slug);
+  const morePosts = [
+    ...others.filter((item) => item.category === post.category),
+    ...others.filter((item) => item.category !== post.category),
+  ].slice(0, 2);
 
   return (
     <SitePage>
-      <div className="service-detail-body">
-        <article className="service-detail-main">
-          <header className="service-detail-header">
-            <nav className="service-detail-crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <Link href="/blog">Blog</Link>
-              <span>/</span>
-              <span>{post.category}</span>
-            </nav>
-            <h1 className="blog-post-title">{post.title}</h1>
-            <div className="blog-meta">
-              <span>By Ruslan Kolibabchuk</span>
-              <span>·</span>
-              <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
-              <span>·</span>
-              <span>{readingMinutes(post)} min read</span>
-            </div>
-          </header>
+      <div className="progress" aria-hidden="true" />
+      <header className="wn hero hero-center">
+        <p className="eyebrow rise r1">
+          <Link href="/blog">Writing</Link> › {post.category}
+        </p>
+        <h1 className="post-title rise r2">{post.title}</h1>
+        <p className="lead rise r3">{post.excerpt}</p>
+        <div className="post-author rise r4">
+          <span className="mark mark-round" aria-hidden="true">RK</span>
+          <span>
+            <b>Ruslan Kolibabchuk</b>
+            <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
+            <span> · {readingMinutes(post)} min read</span>
+          </span>
+        </div>
+      </header>
 
-          <div className="blog-content">
-            {post.blocks.map((block, index) => (
-              <Block key={index} block={block} />
-            ))}
-          </div>
-
+      <div className="ww post-body">
+        <Toc items={toc} />
+        <article className="prose">
+          {post.blocks.map((block, index) => (
+            <Block key={index} block={block} />
+          ))}
           {post.faq.length > 0 && (
-            <section className="service-detail-faq">
-              <h2 className="site-section-title">Frequently asked questions</h2>
-              <div className="service-detail-faq-list">
-                {post.faq.map((item) => (
-                  <details key={item.question} className="service-detail-faq-item">
-                    <summary>{item.question}</summary>
-                    <p>
-                      <RichText text={item.answer} />
-                    </p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )}
-        </article>
-
-        <aside className="service-detail-aside">
-          <h2>{post.cta}</h2>
-          <p className="blog-aside-text">
-            I&apos;m Ruslan, a senior PHP and WordPress developer from Ukraine working with US and EU teams.
-          </p>
-          <Link href="/hire-php-developer" className="site-link-accent">
-            How hiring me works →
-          </Link>
-          <Link href="/contact" className="site-link-accent">
-            Discuss your project →
-          </Link>
-          {services.length > 0 && (
             <>
-              <h2 className="blog-aside-subtitle">Related services</h2>
-              <ul className="service-detail-list">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <span className="service-detail-check">→</span>
-                    <Link href={`/services/${service.slug}`} className="blog-aside-link">
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <h2 id={faqHeading.id}>Frequently asked questions</h2>
+              <Faq items={post.faq} />
             </>
           )}
-        </aside>
+        </article>
       </div>
 
-      {morePosts.length > 0 && (
-        <section className="service-detail-related">
-          <h2 className="site-section-title">More articles</h2>
-          <div className="service-detail-related-grid">
+      <section className="band-mist">
+        <div className="w pad stack" style={{ gap: 40 }}>
+          <h2 className="d2 reveal">Keep reading.</h2>
+          <div className="grid stagger">
             {morePosts.map((item) => (
-              <Link key={item.slug} href={`/blog/${item.slug}`} className="service-detail-related-card">
-                <span className="blog-card-category">{item.category}</span>
-                <span className="service-detail-related-title">{item.title}</span>
-                <span className="service-detail-related-desc">{item.excerpt}</span>
+              <Link key={item.slug} href={`/blog/${item.slug}`} className="tile tile-link">
+                <span className="lab">{item.category}</span>
+                <h3 className="d4">{item.title}</h3>
               </Link>
             ))}
+            <Link href="/contact" className="tile tile-link dk">
+              <span className="lab">Work with me</span>
+              <h3 className="d4">{post.cta}</h3>
+              <span className="chev">
+                Discuss your project <Arrow />
+              </span>
+            </Link>
           </div>
-        </section>
-      )}
-
-      <SiteFooter note={post.cta} />
+        </div>
+      </section>
     </SitePage>
   );
 };

@@ -1,35 +1,64 @@
 import React, { FC } from "react";
 import Link from "next/link";
-import { SitePage, SiteFooter } from "@/components/site";
-import { posts, formatDate, readingMinutes } from "../postsData";
-import "./blog.css";
+import { SitePage } from "@/components/site";
+import { formatDate, getPost, posts, readingMinutes } from "../postsData";
+import { PostFilter } from "./PostFilter";
 
-export const BlogList: FC = () => (
-  <SitePage>
-    <section className="blog-header">
-      <div className="site-eyebrow">{"// blog"}</div>
-      <h1 className="site-page-title">
-        Notes on PHP, WordPress and <span className="site-title-accent-italic">shipping</span> web projects.
-      </h1>
-      <p className="site-lead blog-lead">
-        Practical articles from fifteen years of PHP, Laravel, WordPress and WooCommerce work: upgrades, performance,
-        architecture decisions and hiring remote developers.
-      </p>
-    </section>
+export const BlogList: FC = () => {
+  const featured = getPost("why-is-my-woocommerce-store-slow") ?? posts[0];
 
-    <section className="blog-grid">
-      {posts.map((post) => (
-        <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
-          <span className="blog-card-category">{post.category}</span>
-          <h2 className="blog-card-title">{post.title}</h2>
-          <p className="blog-card-excerpt">{post.excerpt}</p>
-          <span className="blog-card-meta">
-            {formatDate(post.dateModified)} · {readingMinutes(post)} min read
-          </span>
-        </Link>
-      ))}
-    </section>
+  return (
+    <SitePage>
+      <section className="w hero">
+        <p className="eyebrow rise r1">Writing</p>
+        <h1 className="d1 rise r2">Notes from the codebase.</h1>
+        <p className="lead rise r3 mw-700">
+          Practical write-ups on PHP, WordPress, performance, headless and shipping with AI agents. Only what worked.
+        </p>
+      </section>
 
-    <SiteFooter note="Have a PHP or WordPress project?" />
-  </SitePage>
-);
+      <section className="w" style={{ paddingTop: 56, paddingBottom: 40 }}>
+        <div className="zoom">
+          <Link href={`/blog/${featured.slug}`} className="tile featured">
+            <div className="mono featured-code" aria-hidden="true">
+              <div>
+                <b>SELECT</b> option_name, LENGTH(option_value)
+              </div>
+              <div>
+                <b>FROM</b> wp_options
+              </div>
+              <div>
+                <b>WHERE</b> autoload = &apos;yes&apos;
+              </div>
+              <div>
+                <b>ORDER BY</b> 2 <b>DESC LIMIT</b> 20; <span className="cur" style={{ color: "#F5F5F7" }} />
+              </div>
+            </div>
+            <div className="featured-text">
+              <span className="lab">Featured · {featured.category}</span>
+              <h2 className="d3">{featured.title}</h2>
+              <p className="copy">{featured.excerpt}</p>
+              <span className="meta">
+                {formatDate(featured.dateModified)} · {readingMinutes(featured)} min read
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      <section className="w stack" style={{ paddingTop: 56, paddingBottom: 130, gap: 28 }}>
+        <PostFilter items={posts.map(({ slug, title, category }) => ({ slug, title, category }))} />
+      </section>
+
+      <section className="band-mist">
+        <div className="w pad intro reveal">
+          <h2 className="d2">Get new articles by RSS.</h2>
+          <p className="lead">One entry when something is published. Nothing else.</p>
+          <a href="/blog/rss.xml" className="pill pill-d">
+            Subscribe
+          </a>
+        </div>
+      </section>
+    </SitePage>
+  );
+};

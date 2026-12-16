@@ -1,28 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import AnalyticsG from "@/components/analytics";
+import { fontVariables } from "@/components/site/fonts";
 import { JsonLd } from "@/components/jsonLd";
 import { SITE_URL, PERSON, graph, personSchema, websiteSchema } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F0F0F" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#FBFBFD",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -105,12 +92,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
       <head>
         <JsonLd data={graph([personSchema, websiteSchema])} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
       <AnalyticsG />
         {children}

@@ -20,7 +20,7 @@ export const renderOgImage = ({ eyebrow, title, subtitle }: Options) =>
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0F0F0F",
+          background: "#000000",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
@@ -31,16 +31,16 @@ export const renderOgImage = ({ eyebrow, title, subtitle }: Options) =>
               width: 64,
               height: 64,
               borderRadius: 18,
-              background: "#FFB400",
-              color: "#0F0F0F",
+              background: "#F5F5F7",
+              color: "#1D1D1F",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 38,
+              fontSize: 28,
               fontWeight: 800,
             }}
           >
-            R
+            RK
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ color: "#FFFFFF", fontSize: 28, fontWeight: 700 }}>{PERSON.name}</div>
@@ -51,7 +51,7 @@ export const renderOgImage = ({ eyebrow, title, subtitle }: Options) =>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              color: "#FFB400",
+              color: "#A1A1A6",
               fontSize: 22,
               letterSpacing: 4,
               textTransform: "uppercase",
@@ -80,7 +80,7 @@ export const renderOgImage = ({ eyebrow, title, subtitle }: Options) =>
           <div style={{ color: "#6E6E6E", fontSize: 24 }}>
             React · Next.js · TypeScript · Node · WordPress
           </div>
-          <div style={{ color: "#FFB400", fontSize: 24, fontWeight: 700 }}>ruslan-dev.com</div>
+          <div style={{ color: "#A1A1A6", fontSize: 24, fontWeight: 700 }}>ruslan-dev.com</div>
         </div>
       </div>
     ),

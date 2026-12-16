@@ -1,197 +1,300 @@
-"use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { CSSProperties, FC } from "react";
 import Link from "next/link";
-import { SitePage, socialLinks } from "@/components/site";
+import { Arrow, SiteCta, SitePage } from "@/components/site";
+import { RedirectRows } from "@/components/site/RedirectRows";
 import { services } from "@/app/services/servicesData";
-import { posts } from "@/app/blog/postsData";
-import { TestimonialsStrip } from "@/components/testimonials";
-import "./home.css";
+import { testimonials } from "@/app/testimonials/testimonialsData";
+import { formatDate, getPost, Post, readingMinutes } from "@/app/blog/postsData";
 
-const TERM_SCRIPT =
-  "$ composer create-project laravel/laravel your-idea\n$ wp plugin install woocommerce --activate\nRunning PHP 8.3... ✓\n✓ Ready. Let's build something great.";
-
-const usReasons = [
-  { title: "Senior, not junior", blurb: "15 years of PHP and WordPress for agencies and product teams. You get a developer who has seen your problem before." },
-  { title: "US hours overlap", blurb: "My afternoon is your morning: a daily window for calls and stand-ups, with progress waiting when you log in." },
-  { title: "Direct, no middlemen", blurb: "No agency markup or account managers. You talk to the person writing the code, in fluent English." },
-  { title: "Low-risk start", blurb: "Begin with a small paid task. NDA, IP assignment and USD invoicing are standard." },
+const checks = [
+  { label: "Static analysis", value: "Clean" },
+  { label: "End-to-end tests", value: "Passing" },
+  { label: "Diff read line by line", value: "Done" },
+  { label: "Core Web Vitals", value: "Re-measured" },
 ];
 
-const jobs = [
-  { years: "2022 — now", company: "Svitla Systems", blurb: "Senior Frontend Developer building a React platform." },
-  { years: "2018 — 2022", company: "Hero Teams", blurb: "Full-stack engineer, React apps + Cypress testing." },
-  { years: "2013 — 2018", company: "Loud & Clear", blurb: "Custom WordPress themes & plugins for global clients." },
-  { years: "2011 — 2013", company: "Early years", blurb: "PixelTeh & BestWebSoft — where WordPress became a superpower." },
+const stats = [
+  { value: 15, text: "years of PHP, since 2011" },
+  { value: services.length, text: "services, from legacy to headless" },
+  { value: 5, text: "engineering teams shipped with" },
+  { value: 24, suffix: "h", text: "typical reply, US hours overlap" },
 ];
 
-export const HomeContent: React.FC = () => {
-  const [typed, setTyped] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+const stack = [
+  "PHP 8",
+  "Laravel",
+  "WordPress",
+  "WooCommerce",
+  "Next.js",
+  "React",
+  "TypeScript",
+  "GraphQL",
+  "MySQL",
+  "Tailwind",
+  "Cypress",
+  "Jest",
+  "Claude Code",
+  "Cursor",
+  "MCP",
+];
 
-  useEffect(() => {
-    timerRef.current = setInterval(() => {
-      setTyped((prev) => {
-        if (prev >= TERM_SCRIPT.length) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 28);
+const approach = [
+  { title: "Spec first", text: "Scope, acceptance criteria and tests before a line of code." },
+  { title: "Agent drafts", text: "Claude Code and Cursor work on a branch, in small diffs." },
+  { title: "Human review", text: "Every line read. Typed, linted, tested in CI." },
+  { title: "Measured", text: "Vitals and Search Console against a baseline." },
+];
 
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, []);
+const writing = ["why-is-my-woocommerce-store-slow", "upgrade-php-7-4-to-php-8", "laravel-vs-wordpress"]
+  .map(getPost)
+  .filter((post): post is Post => Boolean(post));
+
+const AgentSession: FC = () => (
+  <div className="win zoom">
+    <div className="win-bar" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <span>woo-store — agent session</span>
+    </div>
+    <div className="win-body">
+      <div className="mono type">
+        <div>
+          <span style={{ color: "#0066CC" }}>›</span> <b>claude &quot;why is checkout slow?&quot;</b>
+        </div>
+        <div className="dim in">reading theme, plugins, wp_options…</div>
+        <div className="in">found cart-fragments on every template</div>
+        <div className="in">found autoloaded options, 3 plugins</div>
+        <div className="in">found no persistent object cache</div>
+        <div className="in">
+          <b>patch dequeue + Redis config</b>
+        </div>
+        <div className="in">
+          tests <b>all passing</b>
+        </div>
+        <div style={{ marginTop: 8 }}>
+          <b>
+            › review &amp; merge <span className="cur" />
+          </b>
+        </div>
+      </div>
+      <div className="review">
+        <span className="lab">Review</span>
+        <div className="chk">
+          {checks.map((check) => (
+            <div key={check.label}>
+              <span>{check.label}</span>
+              <span>{check.value}</span>
+            </div>
+          ))}
+        </div>
+        <div className="approve">
+          <span className="mark mark-round" aria-hidden="true">RK</span>
+          <span>
+            <b>Approved by Ruslan</b>
+            <span style={{ color: "#6E6E73" }}>Merged to main</span>
+          </span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#30A14E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const Build: FC = () => (
+  <div className="grid build stagger">
+    <Link href="/services/wordpress-to-nextjs-migration" className="tile tile-main">
+      <span className="lab">Headless &amp; migration</span>
+      <h3>WordPress to Next.js. Without losing a ranking.</h3>
+      <span className="chev">
+        Learn more <Arrow />
+      </span>
+      <div className="bottom">
+        <RedirectRows />
+      </div>
+    </Link>
+    <Link href="/services" className="tile dk">
+      <span className="lab">New</span>
+      <h3 className="d3">AI features for your site.</h3>
+      <p className="copy">Semantic search, RAG over your content, LLM tools in the admin.</p>
+      <svg aria-hidden="true" viewBox="0 0 200 60" className="bottom" style={{ width: "100%", height: 60 }}>
+        <g fill="none" stroke="#636366" strokeWidth="1.5">
+          <circle cx="20" cy="30" r="6" />
+          <circle cx="70" cy="12" r="6" />
+          <circle cx="70" cy="48" r="6" />
+          <circle cx="130" cy="30" r="6" />
+          <path className="flow" d="M26 28 64 14M26 32 64 46M76 14 124 28M76 46 124 32M136 30H171" />
+        </g>
+        <circle className="float" cx="180" cy="30" r="9" fill="none" stroke="#F5F5F7" strokeWidth="1.5" />
+      </svg>
+    </Link>
+    <Link href="/services/web-performance-optimization" className="tile">
+      <span className="lab">Performance</span>
+      <h3 className="d3">Slow stores, made quick.</h3>
+      <svg aria-hidden="true" viewBox="0 0 120 70" className="bottom" style={{ width: 150, height: 88 }}>
+        <path d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="#E8E8ED" strokeWidth="10" strokeLinecap="round" />
+        <path
+          className="draw"
+          d="M10 64 A50 50 0 0 1 110 64"
+          fill="none"
+          stroke="#1D1D1F"
+          strokeWidth="10"
+          strokeLinecap="round"
+          style={{ "--off": 30 } as CSSProperties}
+        />
+      </svg>
+    </Link>
+    <Link href="/services/wordpress-development" className="tile">
+      <span className="lab">WordPress &amp; WooCommerce</span>
+      <h3 className="d3">Themes, plugins, stores. Built to last.</h3>
+    </Link>
+    <Link href="/services/laravel-php-development" className="tile tile-soft">
+      <span className="lab">Laravel &amp; PHP 8</span>
+      <h3 className="d3">Legacy, upgraded. No rewrite.</h3>
+      <span className="mono versions bottom" aria-hidden="true">
+        7.4 → <b>8.x</b>
+      </span>
+    </Link>
+    <Link href="/services/test-automation" className="tile">
+      <span className="lab">Test automation</span>
+      <h3 className="d3">Ship AI-written code with confidence.</h3>
+      <div className="bar bottom" aria-hidden="true">
+        <div className="grow" />
+      </div>
+    </Link>
+  </div>
+);
+
+export const HomeContent: FC = () => {
+  const [testimonial] = testimonials;
 
   return (
     <SitePage>
-      <section className="home-hero">
-        <div className="home-badge">
-          <span className="home-badge-dot" />
-          Open to US & EU clients · PHP · WordPress · Laravel
-        </div>
-        <h1 className="home-title">
-          Senior <span className="home-title-accent">PHP & WordPress</span> developer for US teams.
+      <section className="w hero hero-center">
+        <p className="eyebrow eyebrow-status rise r1">
+          <span className="pulse" />
+          Senior PHP &amp; Next.js Engineer · Available
+        </p>
+        <h1 className="d1 rise r2">
+          Engineering,
+          <br />
+          amplified.
         </h1>
-        <div className="home-hero-row">
-          <p className="home-hero-text">
-            I&apos;m Ruslan, a full-stack developer from Ukraine. I&apos;ve been writing PHP since 2011: custom
-            WordPress themes and plugins, WooCommerce stores and Laravel APIs, with React and Next.js on the frontend.
-            My working day overlaps with US business hours.
+        <p className="lead rise r3 mw-700">
+          Fifteen years of WordPress, Laravel and React. Now with AI agents doing the heavy lifting, and every line
+          still reviewed by hand.
+        </p>
+        <div className="actions rise r4">
+          <Link href="/contact" className="pill pill-d">
+            Start a project
+          </Link>
+          <a href="#approach" className="chev">
+            See how I work <Arrow />
+          </a>
+        </div>
+      </section>
+
+      <section className="ww hero-media">
+        <AgentSession />
+      </section>
+
+      <section className="band-mist">
+        <div className="w stats">
+          {stats.map((stat) => (
+            <div key={stat.text} className="reveal">
+              <div className="stat-num">
+                <span className="count" aria-hidden="true" style={{ "--to": stat.value } as CSSProperties} />
+                <span className="sr-only">{stat.value}</span>
+                {stat.suffix}
+              </div>
+              <div className="stat-text">{stat.text}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mq-wrap" aria-hidden="true">
+          <div className="mq mono">
+            {[...stack, ...stack].map((item, index) => (
+              <span key={index}>{item}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" className="band-dark">
+        <div className="w pad-lg stack stack-lg">
+          <div className="intro">
+            <p className="eyebrow reveal">The approach</p>
+            <h2 className="d1 grad reveal">AI writes the first draft. I write the last word.</h2>
+            <p className="lead reveal mw-700">
+              Agents handle scaffolding, migrations and test coverage. Architecture, security and every merge stay with
+              a senior human.
+            </p>
+          </div>
+          <div className="grid grid-tight stagger" style={{ "--min": "210px" } as CSSProperties}>
+            {approach.map((step, index) => (
+              <div key={step.title} className="panel">
+                <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="d4">{step.title}</h3>
+                <p className="copy">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band-mist">
+        <div className="ww pad stack">
+          <div className="head reveal">
+            <h2 className="d2">What I build.</h2>
+            <Link href="/services" className="chev">
+              All {services.length} services <Arrow />
+            </Link>
+          </div>
+          <Build />
+        </div>
+      </section>
+
+      <section className="band-paper">
+        <div className="w pad intro reveal">
+          <p className="eyebrow">From the people I&apos;ve shipped with</p>
+          <blockquote className="quote">“{testimonial.highlight}”</blockquote>
+          <p className="meta">
+            {testimonial.name} · {testimonial.relation}
           </p>
-          <div className="home-hero-actions">
-            <Link href="/hire-php-developer" className="home-btn-primary">
-              Hire me →
+          <Link href="/testimonials" className="chev">
+            Read all recommendations <Arrow />
+          </Link>
+        </div>
+      </section>
+
+      <section className="band-mist">
+        <div className="w pad stack">
+          <div className="head reveal">
+            <h2 className="d2">Writing.</h2>
+            <Link href="/blog" className="chev">
+              All articles <Arrow />
             </Link>
-            <Link href="/contact" className="home-btn-outline">
-              Start a project
-            </Link>
-            <a href="/CV-Kolibabchuk.pdf" download className="home-btn-outline">
-              Download CV
-            </a>
+          </div>
+          <div className="rows stagger">
+            {writing.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="rowl">
+                <span className="t">{post.title}</span>
+                <span className="meta">
+                  {formatDate(post.dateModified)} · {readingMinutes(post)} min
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="home-bento">
-        <div className="home-terminal">
-          <div className="home-terminal-path">~/projects $</div>
-          <div className="home-terminal-body">
-            {TERM_SCRIPT.slice(0, typed)}
-            <span className="home-terminal-cursor" />
-          </div>
-          <div className="home-terminal-caption">From composer install to production, I handle the whole stack.</div>
-        </div>
-        <div className="home-stat">
-          <div className="home-stat-number">15</div>
-          <div className="home-stat-text">years of PHP & WordPress, across agencies, product teams and freelance</div>
-        </div>
-        <div className="home-stat">
-          <div className="home-stat-number">{services.length}</div>
-          <div className="home-stat-text">services, from custom WordPress plugins to Laravel APIs and Next.js</div>
-        </div>
-        <div className="home-stack">
-          <div className="home-stack-title">PHP 8 · Laravel · WordPress · WooCommerce · MySQL · React · Next.js</div>
-          <div className="home-stack-text">The stack I use daily, plus whatever your project needs.</div>
-        </div>
-      </section>
-
-      <section className="home-services">
-        <div className="home-section-head">
-          <h2 className="site-section-title">What I can do for you</h2>
-          <Link href="/services" className="site-link-accent">
-            All services →
-          </Link>
-        </div>
-        <div className="home-services-grid">
-          {services.map((s, i) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="home-service">
-              <span className="home-service-num">{String(i + 1).padStart(2, "0")}</span>
-              <div className="home-service-body">
-                <div className="home-service-title">{s.title}</div>
-                <div className="home-service-blurb">{s.desc}</div>
-              </div>
-              <span className="home-service-arrow">↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <TestimonialsStrip />
-
-      <section className="home-services">
-        <div className="home-section-head">
-          <h2 className="site-section-title">Hiring a PHP developer from Ukraine?</h2>
-          <Link href="/hire-php-developer" className="site-link-accent">
-            How it works →
-          </Link>
-        </div>
-        <div className="home-jobs-grid">
-          {usReasons.map((r) => (
-            <div key={r.title} className="home-job">
-              <div className="home-job-company">{r.title}</div>
-              <div className="home-job-blurb">{r.blurb}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-services">
-        <div className="home-section-head">
-          <h2 className="site-section-title">From the blog</h2>
-          <Link href="/blog" className="site-link-accent">
-            All articles →
-          </Link>
-        </div>
-        <div className="home-services-grid">
-          {posts.slice(0, 4).map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="home-service">
-              <div className="home-service-body">
-                <div className="home-service-num">{post.category}</div>
-                <div className="home-service-title">{post.title}</div>
-                <div className="home-service-blurb">{post.excerpt}</div>
-              </div>
-              <span className="home-service-arrow">↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-experience">
-        <h2 className="site-section-title">15 years, 5 teams</h2>
-        <div className="home-jobs-grid">
-          {jobs.map((j) => (
-            <div key={j.company} className="home-job">
-              <div className="home-job-years">{j.years}</div>
-              <div className="home-job-company">{j.company}</div>
-              <div className="home-job-blurb">{j.blurb}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="home-footer">
-        <div className="home-footer-title">Let&apos;s make something good.</div>
-        <div className="home-footer-text">Need a PHP or WordPress developer? Tell me about your project. I usually reply within a day.</div>
-        <a href="mailto:ruslan.kolibabchuk@gmail.com" className="home-footer-cta">
-          ruslan.kolibabchuk@gmail.com
-        </a>
-        <div className="home-footer-links">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-footer-link"
-            >
-              {link.label}
-            </a>
-          ))}
-          <span>© 2026 Ruslan K.</span>
-        </div>
-      </footer>
+      <SiteCta
+        title="Let's build something precise."
+        text="Start with a small paid task. NDA, IP assignment and USD invoicing included."
+        action="Start a project"
+      />
     </SitePage>
   );
 };

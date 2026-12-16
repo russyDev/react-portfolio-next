@@ -2,10 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/jsonLd";
 import { SITE_URL, graph, breadcrumbSchema } from "@/lib/seo";
-import { ServiceDetail } from "@/app/services/components/ServiceDetail";
 import { stripMarkup } from "@/app/services/components/RichText";
 import { hirePhpDeveloper as page } from "./hireData";
-import { TestimonialsStrip } from "@/components/testimonials";
+import { HireContent } from "./HireContent";
 
 const url = `${SITE_URL}/hire-php-developer`;
 
@@ -82,12 +81,7 @@ const schema = graph([
 const HirePhpDeveloperPage = () => (
   <>
     <JsonLd data={schema} />
-    <ServiceDetail
-      service={page}
-      crumbs={[{ label: "Home", href: "/" }, { label: page.title }]}
-      footerNote="Looking for a senior PHP developer?"
-      extra={<TestimonialsStrip />}
-    />
+    <HireContent />
   </>
 );
 

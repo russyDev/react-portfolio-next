@@ -1,45 +1,31 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { SitePage, SiteFooter } from "@/components/site";
-import { TestimonialsStrip } from "@/components/testimonials";
-import "./about.css";
+import React, { CSSProperties, FC } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import portrait from "@/assets/user-removebg.png";
+import { Arrow, CV_URL, SiteCta, SitePage } from "@/components/site";
+import { PERSON } from "@/lib/seo";
 
-const languages = [
-  { name: "Ukrainian", pct: 100 },
-  { name: "English", pct: 85 },
+const principles = [
+  { title: "AI drafts. I decide.", text: "I own the architecture, the security and every merge." },
+  {
+    title: "Tests are the contract.",
+    text: "If it isn't covered by a test, it isn't done. Especially when a model wrote the first version.",
+  },
+  {
+    title: "Incremental, always.",
+    text: "Ship a route at a time, measure, continue. Rankings and revenue stay intact.",
+  },
+  {
+    title: "Your repo, day one.",
+    text: "Code, docs and decisions live with you. Not with me, not with an agency.",
+  },
 ];
 
-const skills = [
-  { name: "WordPress", pct: 85 },
-  { name: "PHP", pct: 80 },
-  { name: "JavaScript", pct: 90 },
-  { name: "React.js", pct: 90 },
-  { name: "Next.js", pct: 88 },
-  { name: "HTML", pct: 95 },
-  { name: "CSS", pct: 90 },
-];
-
-const extraSkills = [
-  "Laravel",
-  "WooCommerce",
-  "ACF",
-  "Gutenberg",
-  "MySQL",
-  "Composer",
-  "CodeIgniter",
-  "PrestaShop",
-  "TailwindCSS",
-  "GraphQL",
-  "React Query",
-  "Cypress",
-  "Sass",
-  "Less",
-  "Webpack",
-  "Gulp",
-  "GIT",
-  "Bootstrap",
-  "SEO",
-  "HubSpot",
+const toolbox = [
+  { title: "Backend", items: ["PHP 8", "Laravel", "WordPress", "WooCommerce", "MySQL", "GraphQL"] },
+  { title: "Frontend", items: ["Next.js", "React", "JavaScript", "Tailwind CSS", "HTML & CSS"] },
+  { title: "Quality", items: ["Cypress", "Jest", "Core Web Vitals", "SEO tooling"] },
+  { title: "AI workflow", items: ["Claude Code", "Cursor", "MCP", "LLM APIs"], dark: true },
 ];
 
 const jobs = [
@@ -75,118 +61,118 @@ const jobs = [
   },
 ];
 
-type BarProps = {
-  name: string;
-  pct: number;
-  barsIn: boolean;
-};
+export const AboutContent: FC = () => (
+  <SitePage>
+    <section className="w hero hero-center">
+      <p className="eyebrow rise r1">About</p>
+      <h1 className="d1 rise r2">Hi, I&apos;m Ruslan.</h1>
+      <p className="lead rise r3 mw-700">
+        A senior PHP and WordPress developer in Ukraine. Fifteen years shipping for US and European teams, now with AI
+        agents as a power tool, never a replacement for judgment.
+      </p>
+      <div className="actions rise r4">
+        <Link href="/contact" className="pill pill-d">
+          Let&apos;s talk
+        </Link>
+        <a href={CV_URL} download className="chev">
+          Download CV <Arrow />
+        </a>
+      </div>
+    </section>
 
-const SkillBar: React.FC<BarProps> = ({ name, pct, barsIn }) => (
-  <div className="about-bar-item">
-    <div className="about-bar-head">
-      <span className="about-bar-name">{name}</span>
-      <span className="about-bar-pct">{pct}%</span>
-    </div>
-    <div className="about-bar-track">
-      <div className="about-bar-fill" style={{ width: barsIn ? `${pct}%` : "0%" }} />
-    </div>
-  </div>
-);
-
-export const AboutContent: React.FC = () => {
-  const [barsIn, setBarsIn] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setBarsIn(true), 300);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <SitePage>
-      <section className="about-header">
-        <div className="site-eyebrow">{"// about"}</div>
-        <h1 className="site-page-title">
-          Nice to meet you — I&apos;m <span className="site-title-accent">Ruslan</span>.
-        </h1>
-        <p className="site-lead about-lead">
-          Senior PHP and WordPress developer with 15 years of experience. I started in 2011 writing WordPress themes
-          and plugins, moved on to CodeIgniter and Laravel backends, and today build everything from custom WordPress
-          and WooCommerce sites to Laravel APIs with React and Next.js frontends. I work remotely from Ukraine with US
-          and European clients, with daily overlap with US business hours. I value clean architecture, code that the
-          next developer can understand, and honest estimates.
-        </p>
-      </section>
-
-      <section className="about-grid">
-        <div className="about-card">
-          <div className="about-card-title">Personal info</div>
-          <div className="about-info-list">
-            <div className="about-info-row">
-              <span className="about-info-label">Location</span>
-              <span className="about-info-value">Ukraine 🇺🇦</span>
+    <section className="ww hero-media">
+      <div className="zoom" style={{ maxWidth: 1080, margin: "0 auto" }}>
+        <div className="portrait">
+          <Image src={portrait} alt="Ruslan Kolibabchuk" priority sizes="(max-width: 600px) 90vw, 440px" />
+        </div>
+        <div className="grid facts" style={{ "--min": "220px" } as CSSProperties}>
+          <div className="fact">
+            <div className="lab">Location</div>
+            <div className="fact-value">Ukraine · Remote</div>
+          </div>
+          <div className="fact">
+            <div className="lab">Status</div>
+            <div className="fact-value">
+              <span className="pulse" />
+              Available
             </div>
-            <div className="about-info-row">
-              <span className="about-info-label">Freelance</span>
-              <span className="about-info-available">Available</span>
-            </div>
-            <div className="about-info-row">
-              <span className="about-info-label">Experience</span>
-              <span className="about-info-value">15 years</span>
-            </div>
-            <div className="about-info-row">
-              <span className="about-info-label">Email</span>
-              <a href="mailto:ruslan.kolibabchuk@gmail.com" className="about-info-link">
-                ruslan.kolibabchuk@gmail.com
+          </div>
+          <div className="fact">
+            <div className="lab">Languages</div>
+            <div className="fact-value">Ukrainian · English</div>
+          </div>
+          <div className="fact">
+            <div className="lab">Email</div>
+            <div className="fact-value">
+              <a href={`mailto:${PERSON.email}`}>
+                Write to me <Arrow />
               </a>
             </div>
           </div>
-          <a href="/CV-Kolibabchuk.pdf" download className="about-cv-btn">
-            Download CV ↓
-          </a>
         </div>
+      </div>
+    </section>
 
-        <div className="about-card" style={{ gap: 18 }}>
-          <div className="about-card-title">Languages</div>
-          {languages.map((l) => (
-            <SkillBar key={l.name} name={l.name} pct={l.pct} barsIn={barsIn} />
-          ))}
-          <div className="about-subtitle">Extra skills</div>
-          <div className="about-tags">
-            {extraSkills.map((skill) => (
-              <span key={skill} className="about-tag">
-                {skill}
-              </span>
-            ))}
-          </div>
+    <section className="band-dark">
+      <div className="w pad-lg stack stack-lg">
+        <div className="intro">
+          <p className="eyebrow reveal">Principles</p>
+          <h2 className="d1 grad reveal">Leverage, not authorship.</h2>
         </div>
-
-        <div className="about-card-deep">
-          <div className="about-card-title">Core skills</div>
-          {skills.map((s) => (
-            <SkillBar key={s.name} name={s.name} pct={s.pct} barsIn={barsIn} />
-          ))}
-        </div>
-      </section>
-
-      <section className="about-timeline">
-        <h2 className="site-section-title">The journey so far</h2>
-        <div className="about-timeline-list">
-          {jobs.map((j) => (
-            <div key={`${j.company}-${j.years}`} className="about-job">
-              <div className="about-job-years">{j.years}</div>
-              <div>
-                <div className="about-job-company">{j.company}</div>
-                <div className="about-job-role">{j.role}</div>
-              </div>
-              <div className="about-job-blurb">{j.blurb}</div>
+        <div className="grid grid-tight stagger" style={{ "--min": "440px" } as CSSProperties}>
+          {principles.map((item) => (
+            <div key={item.title} className="panel">
+              <h3 className="d3">{item.title}</h3>
+              <p className="copy">{item.text}</p>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <TestimonialsStrip />
+    <section className="band-mist">
+      <div className="ww pad stack">
+        <h2 className="d2 reveal">Toolbox.</h2>
+        <div className="grid stagger" style={{ "--min": "270px" } as CSSProperties}>
+          {toolbox.map((group) => (
+            <div key={group.title} className={group.dark ? "tile dk" : "tile"}>
+              <h3 className="lab">{group.title}</h3>
+              <div className="tags">
+                {group.items.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
-      <SiteFooter note="Like what you see?" />
-    </SitePage>
-  );
-};
+    <section className="band-paper">
+      <div className="w pad split">
+        <div className="reveal stack stack-sm" style={{ gap: 16 }}>
+          <h2 className="d2">Experience.</h2>
+          <p className="lead">From agency WordPress to senior front end at a global engineering company.</p>
+        </div>
+        <div className="rows stagger">
+          {jobs.map((job) => (
+            <div key={job.company} className="job">
+              <span className="meta">{job.years}</span>
+              <div>
+                <h3 className="job-company">{job.company}</h3>
+                <div className="meta">{job.role}</div>
+                <p className="copy">{job.blurb}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <SiteCta
+      title="Want the full story?"
+      text="Grab the CV, or just say hello. I usually reply within a day."
+      action="Say hello"
+    />
+  </SitePage>
+);
